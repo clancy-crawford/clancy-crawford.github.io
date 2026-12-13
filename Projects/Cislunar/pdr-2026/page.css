@@ -1,0 +1,38 @@
+.ll-page { padding-top: clamp(24px,4vw,48px); }
+.ll-page section { margin-bottom: 0; padding-block: clamp(18px,2.5vw,36px); scroll-margin-top: 1rem; }
+.ll-page .cislunar-intro { padding-top: 8px; }
+.ll-page .cislunar-feature { min-height: 0; }
+.ll-page .cislunar-feature-art img { max-height: 285px; }
+.ll-page :is(h3,dt) { font-weight: 750; }
+.ll-page h3 { margin: 1rem 0 .5rem; }
+.ll-page figure { min-width: 0; margin: 0; }
+.ll-page figure img { display: block; width: 100%; height: auto; object-fit: contain; border-radius: 8px; }
+.ll-page figcaption { color: var(--text-muted); font-size: .88rem; line-height: 1.45; margin-top: .55rem; }
+.ll-metrics { display: grid; grid-template-columns: repeat(4,1fr); border-block: 1px solid var(--line); margin: 0; padding: 1rem 0; gap: .8rem; }
+.ll-metrics div { display: flex; flex-direction: column-reverse; }
+.ll-metrics dd { margin: 0; font-weight: 850; color: var(--soft-rose); font-size: clamp(1.55rem,3vw,2.45rem); line-height: 1.1; }
+.ll-metrics dt { font-size: .9rem; }
+.ll-arch,.ll-cad,.ll-trades { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; gap: clamp(16px,3vw,40px); margin-top: 1.15rem; }
+.ll-cad img { max-height: 235px; background: white; }
+.ll-terms { margin: 0; }
+.ll-terms div { padding: .65rem 0; border-bottom: 1px solid var(--line); }
+.ll-terms dt { color: var(--soft-rose); }
+.ll-terms dd { margin: .25rem 0 0; color: var(--text-muted); line-height: 1.5; }
+.ll-page :is(#contributions,#results) .ll-terms { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 clamp(16px,3vw,40px); }
+.ll-page details { border-top: 1px solid var(--line); padding: .8rem 0; }
+.ll-page summary { cursor: pointer; font-weight: 750; color: var(--link); }
+.ll-score { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .94rem; }
+.ll-score caption { text-align: left; padding-bottom: .4rem; color: var(--soft-rose); }
+.ll-score :is(th,td) { padding: .4rem .3rem; text-align: left; border-bottom: 1px solid var(--line); }
+.ll-score tbody th { font-weight: 450; }
+.ll-score :is(th,td):last-child { text-align: right; }
+.ll-page #deliverables .btn { margin: .3rem .4rem .3rem 0; white-space: normal; }
+.ll-page #deliverables :is(.ll-viewer,.cislunar-slide-viewer) { width: min(100%,720px); min-height: 0; height: auto; margin: 1rem 0; padding: 0; position: relative; display: block; }
+.ll-page #deliverables .cislunar-slide-image { display:block; width:100%; height:auto; min-height:0; }
+.ll-page #deliverables .cislunar-slide-image img { display:block; width:100%; height:auto; max-height:405px; object-fit:contain; }
+.ll-page #deliverables ul, .ll-page #results ul { padding-left: 1.3rem; margin: .8rem 0; }
+.ll-page li { margin-block: .35rem; }
+@media(max-width:750px) {
+  .ll-arch,.ll-trades,.ll-cad,.ll-page :is(#contributions,#results) .ll-terms { grid-template-columns: 1fr; }
+  .ll-metrics { grid-template-columns: repeat(2,1fr); }
+}

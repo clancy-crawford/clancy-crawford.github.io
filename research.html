@@ -7,7 +7,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="style.css">
   <script src="site.js" defer></script>
-</head>
+<link rel="stylesheet" href="catalog/collection.css"><script defer src="catalog/research.js"></script><script defer src="catalog/media.js"></script>
+<link rel="stylesheet" href="catalog/viewers.css"></head>
 
 <body class="research-page">
 
@@ -28,7 +29,7 @@
 
     <!-- Research -->
     <section id="research" class="reveal">
-      <h2>Research</h2>
+      <h1>Research</h1>
 
       <p>
         My research interests sit at the intersection of aerospace systems, applied dynamics, numerical
@@ -36,7 +37,7 @@
       </p>
 
       <div class="research-work-picker" aria-label="Research topics">
-        <button class="research-work-button active" type="button" data-research-target="orbital">
+        <button class="research-work-button active" type="button" data-research-target="damage">Data-Driven Structural Damage Detection</button><button class="research-work-button" type="button" data-research-target="orbital">
           Orbital Debris and Collision Avoidance in Low Earth Orbit
         </button>
         <button class="research-work-button" type="button" data-research-target="magnetic">
@@ -47,176 +48,37 @@
         </button>
       </div>
 
-      <div class="research-panel active" data-research-panel="orbital">
-        <div class="research-block">
-          <h2>Orbital Debris and Collision Avoidance in Low Earth Orbit</h2>
-
-          <p>
-            Research study of orbital debris growth, collision risk modeling, and mitigation strategies
-            for spacecraft operating in Low Earth Orbit.
-          </p>
-
-          <!-- COLLAPSIBLE RESEARCH BLOCK -->
-
-          <!-- Summary -->
-          <button class="research-toggle" onclick="toggleResearch(this)">Summary &#9662;</button>
-          <div class="research-content">
-            <p>
-              Conducted a comprehensive study on orbital debris growth, tracking limitations,
-              collision risk modeling, and debris mitigation strategies for spacecraft operating
-              in Low Earth Orbit (LEO). Integrated NASA's DRAMA tool, SSA processes, conjunction
-              assessment frameworks, and emerging technologies in autonomous avoidance.
-            </p>
-          </div>
-
-          <!-- Key Findings -->
-          <button class="research-toggle" onclick="toggleResearch(this)">Key Findings &#9662;</button>
-          <div class="research-content">
-            <ul>
-              <li>LEO debris population is increasing exponentially due to fragmentation events and mega-constellations.
-              </li>
-              <li>Collision risk grows significantly when spacecraft uncertainties overlap ("probability of collision"
-                model).</li>
-              <li>Maneuver planning becomes fuel-limited and time-sensitive when conjunction windows are short.</li>
-              <li>Ground-based laser photon pressure can produce measurable delta-v (~1 cm/s) for debris displacement.
-              </li>
-            </ul>
-          </div>
-
-          <!-- Collision Risk Modeling -->
-          <button class="research-toggle" onclick="toggleResearch(this)">Collision Risk Modeling &#9662;</button>
-          <div class="research-content">
-            <ul>
-              <li>Used NASA's DRAMA framework to analyze conjunction frequency, atmospheric drag effects, and reentry
-                survivability models.</li>
-              <li>Evaluated covariance-based probability of collision (Pc) using position and velocity uncertainties.</li>
-              <li>Compared threshold Pc values used by NASA and ESA for deciding automatic vs. manual avoidance
-                maneuvers.</li>
-              <li>Analyzed conjunction tables showing severity categories based on kinetic energy and breakup potential.
-              </li>
-            </ul>
-          </div>
-
-          <!-- Mitigation Methods -->
-          <button class="research-toggle" onclick="toggleResearch(this)">Mitigation Strategies &#9662;</button>
-          <div class="research-content">
-            <ul>
-              <li>Case-by-case maneuver planning using delta-v optimization and timeline constraints.</li>
-              <li>Autonomous avoidance using linear programming for fast, low-fuel trajectory adjustments.</li>
-              <li>Laser photon-pressure displacement for pushing small debris off collision paths.</li>
-              <li>ESA debris mitigation practices: passivation, 25-year deorbit rule, fragmentation control.</li>
-            </ul>
-          </div>
-
-          <!-- Downloads -->
-          <button class="research-toggle" onclick="toggleResearch(this)">Downloads &#9662;</button>
-          <div class="research-content">
-            <div class="research-downloads">
-              <a
-                href="Research/Orbital%20Debris%20and%20Collision%20Avoidance%20in%20Low%20Earth%20Orbit/ClancyCrawford_HW3_LaTeX.pdf"
-                target="_blank" rel="noopener">Research Report</a>
-              <a
-                href="Research/Orbital%20Debris%20and%20Collision%20Avoidance%20in%20Low%20Earth%20Orbit/ClancyCrawford_Assignment%203.pptx"
-                target="_blank" rel="noopener">Research PowerPoint</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="research-story">
-          <div class="research-story-frame">
-            <div class="research-story-copy">
-              <h4>Understanding orbital congestion before it becomes mission failure</h4>
-              <p>
-                The presentation is framed as a research walkthrough: debris growth, uncertainty, conjunction
-                assessment, and mitigation strategies build toward practical collision-avoidance decisions.
-              </p>
-            </div>
-            <div class="research-story-media">
-              <iframe title="Orbital debris research presentation"
-                src="https://view.officeapps.live.com/op/embed.aspx?src=https%3A%2F%2Fclancy-crawford.github.io%2FResearch%2FOrbital%2520Debris%2520and%2520Collision%2520Avoidance%2520in%2520Low%2520Earth%2520Orbit%2FClancyCrawford_Assignment%25203.pptx">
-              </iframe>
-            </div>
-          </div>
-        </div>
+      <div class="research-panel active" id="damage" data-research-panel="damage"><div class="research-block"><div class="research-entry-intro"><div><p class="cislunar-eyebrow">High-Performance Scientific Computing (MA553)</p><h2>Data-Driven Structural Damage Detection</h2><p>I parallelized finite element simulations on Vega, cutting runtime by 96.22% for 2,000 simulations. Our team used the resulting displacement and strain data to locate damage with 88.75% accuracy.</p><p class="project-meta">Completed · Fall 2026 · Clancy Crawford and Madeline Gorman</p></div><a class="btn primary" href="structural-damage-detection.html">Explore My Work →</a></div><div class="research-downloads"><a href="Projects/MA553/report.pdf">Full team report</a></div></div><details class="document-section" data-presentation="mpi" data-total="21"><summary>Final Presentation <small>21 slides · PPTX and PDF</small></summary><div class="deck-content"><div class="slide-files"><a href="Projects/Rendered/mpi/slides.pdf" target="_blank" rel="noopener">View PDF</a> <a href="Projects/Rendered/mpi/slides.pdf" download>Download PDF</a> <a href="Projects/MA553/presentation.pptx" download>Download PowerPoint (PPTX)</a></div></div></details></div><div class="research-panel" id="orbital" data-research-panel="orbital">
+  <div class="research-block">
+    <p class="cislunar-eyebrow">AE 323 · Individual academic investigation · Completed 2025</p>
+    <h2>Orbital Debris and Collision Avoidance in Low Earth Orbit</h2>
+    <p>I reviewed how debris accumulates in low Earth orbit, how tracking uncertainty affects collision risk, and how operators weigh avoidance maneuvers against mission constraints. I synthesized the literature in a technical report and presented the findings in nine slides.</p>
+    <div class="orbital-review">
+      <div><h3>Research Focus</h3>
+        <dl>
+          <dt>Debris environment</dt><dd>I traced how fragmentation events add objects to orbit using NASA’s February 2025 <cite>Orbital Debris Quarterly News</cite>.</dd>
+          <dt>Tracking limitations</dt><dd>I examined how catalogs support close-approach screening and why uncertainty remains in predicted positions.</dd>
+          <dt>Collision risk</dt><dd>I reviewed how analysts consider both collision probability and the potential for new debris.</dd>
+          <dt>Avoidance and mitigation</dt><dd>I compared maneuver timing and fuel trade-offs with longer-term strategies such as end-of-mission disposal.</dd>
+        </dl>
       </div>
-
-      <div class="research-panel" data-research-panel="magnetic">
-        <div class="research-block">
-          <h2>Magnetic Alignment Dynamics</h2>
-
-          <p>
-            Technical report on magnetic alignment dynamics for a drone payload docking system, developed as
-            a numerical modeling study of connector alignment during payload capture.
-          </p>
-
-          <!-- Summary -->
-          <button class="research-toggle" onclick="toggleResearch(this)">Summary &#9662;</button>
-          <div class="research-content">
-            <p>
-              Modeled a two-axis magnetic docking connector for a heavy-lift payload drone using nonlinear
-              rotational differential equations. The study represents pitch and yaw alignment through a
-              ball-joint-style connector model, where magnetic restoring torque pulls the connector toward
-              alignment and damping reduces oscillation during docking.
-            </p>
-          </div>
-
-          <!-- Modeling Approach -->
-          <button class="research-toggle" onclick="toggleResearch(this)">Modeling Approach &#9662;</button>
-          <div class="research-content">
-            <ul>
-              <li>Developed a two-axis rotational dynamics model for payload connector alignment.</li>
-              <li>Represented magnetic restoring torque as the primary alignment mechanism.</li>
-              <li>Included damping to evaluate settling behavior and reduce overshoot during docking.</li>
-              <li>Used MATLAB-based ODE simulation to study connector response over time.</li>
-            </ul>
-          </div>
-
-          <!-- Key Findings -->
-          <button class="research-toggle" onclick="toggleResearch(this)">Key Findings &#9662;</button>
-          <div class="research-content">
-            <ul>
-              <li>Magnetic restoring torque can drive passive connector self-alignment in pitch and yaw.</li>
-              <li>Damping is important for reducing oscillatory motion before final payload capture.</li>
-              <li>The simplified dynamics model provides a foundation for future connector geometry and control
-                studies.</li>
-            </ul>
-          </div>
-
-          <!-- Downloads -->
-          <button class="research-toggle" onclick="toggleResearch(this)">Downloads &#9662;</button>
-          <div class="research-content">
-            <div class="research-downloads">
-              <a href="Projects/MA442/MA442_Project_ClancyCrawford.pdf" target="_blank" rel="noopener">
-                Magnetic Alignment Dynamics for Drone Payload Docking Report
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div class="research-story">
-          <div class="research-story-frame">
-            <div class="research-story-copy">
-              <h4>Connector alignment as a dynamics problem</h4>
-              <p>
-                The report presents the payload docking connector as a two-axis rotational system, using
-                magnetic restoring torque and damping to study passive alignment behavior during capture.
-              </p>
-            </div>
-            <div class="research-story-media">
-              <iframe title="Magnetic alignment dynamics report" src="Projects/MA442/MA442_Project_ClancyCrawford.pdf"></iframe>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="research-panel" data-research-panel="aviation">
-        <div class="research-block">
-          <h2>Causal Analysis of Aviation Accident Lethality</h2>
+      <div><h3>Research Presentation</h3><div class="deck" data-deck="Research/orbital-slides" data-count="9"><a class="cislunar-slide-image" data-enlarge href="Research/orbital-slides/slide-01.webp"><img loading="lazy" src="Research/orbital-slides/slide-01.webp" alt="Orbital debris presentation, slide 1"></a><div class="cislunar-slide-controls"><button type="button" aria-label="Previous slide">←</button><p aria-live="polite">Slide 1</p><button type="button" aria-label="Next slide">→</button></div></div></div>
+    </div>
+    <div class="research-downloads">
+      <a href="Research/Orbital%20Debris%20and%20Collision%20Avoidance%20in%20Low%20Earth%20Orbit/ClancyCrawford_HW3_LaTeX-review.pdf" target="_blank" rel="noopener">View report</a>
+      <a href="Research/Orbital%20Debris%20and%20Collision%20Avoidance%20in%20Low%20Earth%20Orbit/ClancyCrawford_HW3_LaTeX-review.pdf" download>Download report PDF</a>
+      <a href="Research/Orbital%20Debris%20and%20Collision%20Avoidance%20in%20Low%20Earth%20Orbit/ClancyCrawford_Assignment%203.pdf" target="_blank" rel="noopener">View slides (PDF)</a>
+      <a href="Research/Orbital%20Debris%20and%20Collision%20Avoidance%20in%20Low%20Earth%20Orbit/ClancyCrawford_Assignment%203.pptx" download>Download slides (PPTX)</a>
+    </div>
+  </div>
+</div>
+<div class="research-panel" data-research-panel="magnetic"><div class="research-block"><div class="research-entry-intro"><div><p class="cislunar-eyebrow">MA 442 · Individual course project · Completed Spring 2026</p><h2>Magnetic Alignment Dynamics for Drone Payload Docking</h2><p>I modeled pitch and yaw for a hypothetical drone payload connector and used MATLAB to compare how magnetic restoring torque and damping affect angular alignment.</p></div><a class="btn primary" href="magnetic-alignment.html">Explore My Work →</a></div></div></div><div class="research-panel" id="aviation" data-research-panel="aviation">
+        <div class="research-block"><div class="research-entry-intro"><div><p class="cislunar-eyebrow">MA 413/505 · Team course report and presentation</p><h2>Causal Analysis of Aviation Accident Lethality</h2>
 
           <p>
             Research project applying causal discovery and statistical modeling to historical fatal aviation accident
             data in order to study factors associated with high-lethality outcomes.
-          </p>
+          </p></div><a class="btn primary" href="aviation-causal-analysis.html">Explore my work →</a></div>
 
           <!-- Summary -->
           <button class="research-toggle" onclick="toggleResearch(this)">Summary &#9662;</button>
@@ -260,17 +122,11 @@
                 rel="noopener">
                 Causal Analysis of Aviation Accident Lethality Report
               </a>
-              <a href="Projects/Lethal_Aviation_Accidents/MA_505_Final_Presentation.pptx" target="_blank"
-                rel="noopener">
-                Causal Analysis of Aviation Accident Lethality Presentation
-              </a>
             </div>
           </div>
         </div>
 
-        <div class="research-story">
-          <div class="research-story-frame">
-            <div class="research-story-copy">
+        <div class="research-story-copy">
               <h4>Moving beyond correlation in aviation safety analysis</h4>
               <p>
                 The presentation frames accident lethality as a causal modeling problem, using structured historical data,
@@ -278,14 +134,7 @@
                 accidents.
               </p>
             </div>
-            <div class="research-story-media">
-              <iframe title="Aviation accident research presentation"
-                src="https://view.officeapps.live.com/op/embed.aspx?src=https%3A%2F%2Fclancy-crawford.github.io%2FProjects%2FLethal_Aviation_Accidents%2FMA_505_Final_Presentation.pptx">
-              </iframe>
-            </div>
-          </div>
-        </div>
-      </div>
+            <details class="document-section" data-presentation="aviation" data-total="17"><summary>Final Presentation <small>17 slides · PPTX and PDF</small></summary><div class="deck-content"><div class="slide-files"><a href="Projects/Rendered/aviation/slides.pdf" target="_blank" rel="noopener">View PDF</a> <a href="Projects/Rendered/aviation/slides.pdf" download>Download PDF</a> <a href="Projects/Lethal_Aviation_Accidents/MA_505_Final_Presentation.pptx" download>Download PowerPoint (PPTX)</a></div></div></details></div>
     </section>
 
   </main>

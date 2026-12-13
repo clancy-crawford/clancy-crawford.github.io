@@ -87,6 +87,15 @@ function setupSlider(selector) {
 
   slides.forEach((_, i) => {
     const dot = document.createElement("div");
+    dot.tabIndex = 0;
+    dot.setAttribute("role","button");
+    dot.setAttribute("aria-label",slides[i].alt || "Image " + (i + 1));
+    dot.addEventListener("keydown",event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        showSlide(i);
+      }
+    });
     dotsContainer.appendChild(dot);
     if (i === 0) dot.classList.add("active");
   });
@@ -95,7 +104,11 @@ function setupSlider(selector) {
 
   function showSlide(i) {
     slides.forEach(slide => slide.classList.remove("active"));
-    dots.forEach(dot => dot.classList.remove("active"));
+    dots.forEach((dot,n) => {
+      dot.classList.remove("active");
+      dot.setAttribute("aria-pressed",String(n === i));
+      slides[n].setAttribute("aria-hidden",String(n !== i));
+    });
 
     slides[i].classList.add("active");
     dots[i].classList.add("active");
@@ -307,3 +320,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
   document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
 });
+
+// Mark local section links when the page opens at an anchor or the hash changes.
+function updateSectionLinks() {
+  for (const link of document.querySelectorAll('.study-nav a[href^="#"]')) {
+    if (link.hash === location.hash) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+}
+window.addEventListener('DOMContentLoaded', updateSectionLinks);
+window.addEventListener('hashchange', updateSectionLinks);

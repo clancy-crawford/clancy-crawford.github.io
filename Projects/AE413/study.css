@@ -1,0 +1,20 @@
+.ae-study { max-width: 1200px; margin: auto; padding-inline: clamp(.4rem, 2vw, 1.5rem); }
+.ae-study > section { margin-block: 2rem; }
+.ae-study > .study-summary { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ae-study > .study-summary dt { font-size: 1.6rem; }
+.ae-drawings { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
+.ae-drawings figure { margin: 0; }
+.ae-drawings img { display: block; width: 100%; height: clamp(180px,20vw,260px); object-fit: contain; background: white; }
+.ae-study figcaption { padding-block: .4rem; }
+.ae-table { max-width: 100%; overflow-x: auto; }
+.ae-table table { border-collapse: collapse; text-align: left; font-variant-numeric: tabular-nums; }
+.ae-table th, .ae-table td { padding: .45rem .8rem; border-bottom: 1px solid var(--line); }
+#ae-cases select { max-width: 100%; padding: .45rem; font: inherit; }
+#ae-cases label { margin-block: .75rem; }
+#ae-cases label:not([hidden]) { display: block; }
+.ae-study .btn { margin-block: .25rem; }
+@media (max-width: 650px) {
+  .ae-study > .study-summary { grid-template-columns: 1fr 1fr; }
+  .ae-drawings { grid-template-columns: 1fr; }
+  .ae-table th, .ae-table td { padding: .35rem; }
+}

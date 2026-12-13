@@ -1,0 +1,55 @@
+.resume-intro > p { max-width: none; }
+.resume-group { margin-block: clamp(1.35rem, 2.3vw, 2rem); padding: 0; border: 0; }
+.resume-grid, .editorial-grid { display: grid; gap: clamp(14px, 2vw, 28px); }
+.resume-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.resume-card { display: flex; flex-direction: column; min-width: 0; }
+.resume-card h3 { margin-top: 0; }
+.resume-card ul { padding-inline-start: 1.25rem; margin-bottom: 0; }
+.resume-card li + li { margin-top: .35rem; }
+.resume-card .resume-action { margin: auto 0 0; padding-top: 1rem; }
+.resume-card .resume-note { margin: 0 0 .5rem; }
+.resume-card .skill-tags { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; list-style: none; }
+.resume-card .skill-tags li { margin: 0; padding: .2rem .65rem; border: 1px solid var(--line); border-radius: .4rem; }
+.editorial-masthead .editorial-heading { font-size: clamp(2rem, 5vw, 4.5rem); line-height: 1; margin: 0 0 1.4rem; }
+.editorial-grid { grid-template-columns: repeat(12,minmax(0,1fr)); }
+.editorial-grid .accomplishment-card { grid-column: span 6; display: flex; flex-direction: column; min-width: 0; }
+.editorial-grid .accomplishment-card:nth-child(4n+1) { grid-column: span 7; }
+.editorial-grid .accomplishment-card:nth-child(4n+2) { grid-column: span 5; }
+.editorial-grid .accomplishment-kicker { margin-top: 1.2rem; }
+.editorial-grid h3 { font-size: clamp(1.35rem,2.3vw,2.15rem); line-height: 1.13; margin: .45rem 0; }
+.editorial-grid .evidence-preview { display: block; width: 100%; height: clamp(180px,21vw,310px); }
+.editorial-grid .evidence-preview img { width: 100%; height: 100%; object-fit: contain; }
+.editorial-grid .evidence-links { margin-top: auto; padding-top: .65rem; }
+@media (max-width: 700px) {
+  .resume-grid, .editorial-grid { grid-template-columns: minmax(0,1fr); }
+  .editorial-grid .accomplishment-card:nth-child(n) { grid-column: auto; }
+  .editorial-grid .evidence-preview { height: auto; }
+  .editorial-grid .evidence-preview img { height: auto; max-height: 300px; }
+}
+.resume-intro h1 { font-size: clamp(3rem, 8vw, 7.2rem); line-height: .95; text-transform: uppercase; margin: 0 0 1rem; }
+.resume-group h2 { font-size: clamp(1.45rem, 2.1vw, 2rem); line-height: 1.05; margin: 1rem 0; }
+.resume-card ul { padding-inline-start: 0; }
+.resume-card .skill-tags li::before { content: none; }
+
+.resume-downloads { margin-top: 1.25rem; gap: clamp(1.25rem, 3vw, 3rem); }
+.resume-download { display: flex; flex-direction: column; min-width: 0; }
+.resume-download h2 { margin: 0 0 .35rem; font-size: 1.25rem; }
+.resume-download p { margin: 0; color: var(--text-muted); }
+.resume-download .resume-action { margin-top: auto; padding-top: 1rem; }
+.resume-download .btn { display: flex; justify-content: center; width: 100%; }
+.resume-card .degree { margin-top: .85rem; }
+.resume-card .degree h4 { font-size: 1.1rem; margin: 0 0 .2rem; }
+.resume-card .degree p { margin: 0; line-height: 1.45; }
+
+/* Keep the category carousel inside the page, including the scrollbar gutter. */
+.awards-page .full-awards-slider {
+  margin-inline: 0;
+}
+.awards-page .full-awards-stage .awards-groups {
+  padding-inline: 0;
+  scroll-padding-inline: 0;
+}
+
+@media (max-width: 365px) {
+  .awards-page .editorial-masthead h1.editorial-heading { font-size: 9vw; }
+}

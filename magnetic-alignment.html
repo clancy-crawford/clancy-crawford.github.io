@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Magnetic Alignment Dynamics for Drone Payload Docking | Clancy Crawford</title>
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css?v=lunar-lyft-cdr">
+  <script src="site.js?v=lunar-lyft-cdr-viewer" defer></script>
+<script defer src="catalog/media.js"></script><link rel="stylesheet" href="catalog/viewers.css"><meta name="description" content="I modeled pitch and yaw for a hypothetical drone payload connector and used MATLAB to compare how magnetic restoring torque and damping affect angular alignment."><link rel="stylesheet" href="catalog/collection.css"><link rel="stylesheet" href="Projects/MA442/study.css"><script defer src="catalog/research.js"></script>
+</head>
+<body class="cislunar-page">
+  <header id="top" tabindex="-1" class="page-header">
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="experience.html">Experience</a>
+      <a class="active" href="projects.html">Projects</a>
+      <a href="research.html">Research</a>
+      <a href="resume.html">R&eacute;sum&eacute;</a>
+      <a href="certifications.html">Certifications</a>
+      <a href="awards.html">Accomplishments</a>
+    </nav>
+  </header>
+  <main><a class="cislunar-back" href="projects.html#magnetic-alignment">← All projects</a>
+<section class="cislunar-feature"><div class="cislunar-feature-copy">
+<p class="cislunar-eyebrow">MA 442 · Mathematical Methods in Engineering and Physics II</p>
+<h1>Magnetic Alignment Dynamics for Drone Payload Docking</h1><p>I modeled pitch and yaw for a hypothetical drone payload connector and used MATLAB to compare how magnetic restoring torque and damping affect angular alignment.</p>
+<p class="project-meta">Clancy Crawford · Individual course project · Completed April 2026</p>
+<a class="btn primary" href="Projects/MA442/MA442_Project_ClancyCrawford.pdf">View Full Technical Report</a></div>
+<figure class="cislunar-feature-art ma442-art"><img src="Projects/Best_Images/Modeling_Magnetic_Alignment_Dynamics_in_Drone_Docking/chat_3D_render_magnetic_docking.png" alt="AI-generated illustration of the hypothetical academic docking scenario."><figcaption>AI-generated concept illustration.</figcaption></figure></section><div class="ma442"><ul class="highlights"><li>Two rotational axes</li><li>Nonlinear differential equations</li><li>MATLAB numerical simulation</li></ul><nav class="study-nav" aria-label="On this page"><a href="#problem">Engineering Problem</a><a href="#model">Mathematical Model</a><a href="#results">Simulation Results</a><a href="#implications">Engineering Implications</a><a href="#documents">Deliverables</a></nav><section class="case-section" id="problem"><h2>Engineering Problem</h2>
+<p>A connector can reach a payload with its mating faces tilted in both pitch and yaw. I investigated how magnetic torque could turn a hypothetical connector toward alignment and how damping could limit motion past the aligned position before latching.</p><h3>My contributions</h3><dl class="study-summary"><div><dt>Physical modeling</dt><dd>I represented the connector as a rigid body rotating about two independent axes.</dd></div><div><dt>Mathematical derivation</dt><dd>I balanced restoring and resistive torques on each axis.</dd></div><div><dt>Numerical implementation</dt><dd>I wrote a forward Euler solver in MATLAB to track angles and angular velocities.</dd></div><div><dt>Engineering interpretation</dt><dd>I compared three parameter sets to distinguish a faster first approach from a smoother one.</dd></div></dl>
+</section><section class="case-section" id="model"><h2>Mathematical Model</h2>
+<p>For pitch θ and yaw ϕ, the moment of inertia times angular acceleration equals the sum of two torques.</p>
+<div class="equations"><p><b>Pitch</b> <i>I</i><sub>θ</sub> d²θ/dt² = −<i>k</i><sub>θ</sub> sin(θ) − <i>b</i><sub>θ</sub> dθ/dt</p>
+<p><b>Yaw</b> <i>I</i><sub>ϕ</sub> d²ϕ/dt² = −<i>k</i><sub>ϕ</sub> sin(ϕ) − <i>b</i><sub>ϕ</sub> dϕ/dt</p></div>
+<p>The sine term turns each axis toward zero offset. The damping term opposes angular velocity. I assumed moments of inertia of 0.010 kg·m² in pitch and 0.012 kg·m² in yaw. From rest at θ(0) = 25° and ϕ(0) = 15°, I advanced each angle and its angular velocity using their previous-step derivatives, every 0.01 s for 8 s.</p>
+</section><section class="case-section" id="results"><h2>Simulation Results</h2>
+<p>Both baseline angles passed through zero and oscillated with decreasing amplitude. Stronger magnets produced an earlier first crossing and a larger first overshoot. Higher damping gave a smoother approach. The table lists the assumed simulation inputs in pitch/yaw order.</p>
+<table><thead><tr><th scope="col">Configuration</th><th scope="col">Strength (k<sub>θ</sub>, k<sub>ϕ</sub>)</th><th scope="col">Damping (b<sub>θ</sub>, b<sub>ϕ</sub>)</th></tr></thead>
+<tbody><tr><th scope="row">Baseline</th><td>0.08, 0.07</td><td>0.03, 0.025</td></tr><tr><th scope="row">Stronger magnets</th><td>0.14, 0.12</td><td>0.03, 0.025</td></tr><tr><th scope="row">Higher damping</th><td>0.08, 0.07</td><td>0.08, 0.07</td></tr></tbody></table><div class="plots"><figure><a href="Projects/Best_Images/Modeling_Magnetic_Alignment_Dynamics_in_Drone_Docking/Angular_Alignment.png"><img loading="lazy" src="Projects/Best_Images/Modeling_Magnetic_Alignment_Dynamics_in_Drone_Docking/Angular_Alignment.png" alt="Pitch and yaw angles cross zero and decay toward alignment over eight seconds"></a><figcaption>Baseline pitch and yaw displacement</figcaption></figure><figure><a href="Projects/Best_Images/Modeling_Magnetic_Alignment_Dynamics_in_Drone_Docking/theta_axis_response_plot.png"><img loading="lazy" src="Projects/Best_Images/Modeling_Magnetic_Alignment_Dynamics_in_Drone_Docking/theta_axis_response_plot.png" alt="Pitch angle versus time for baseline, stronger magnets and higher damping"></a><figcaption>Pitch response across all three configurations</figcaption></figure><figure><a href="Projects/MA442/yaw-response.png"><img loading="lazy" src="Projects/MA442/yaw-response.png" alt="Yaw angle versus time for baseline, stronger magnets and higher damping"></a><figcaption>Yaw response across all three configurations</figcaption></figure></div>
+</section><section class="case-section" id="implications"><h2>Engineering Implications</h2>
+<p>In this model, stronger restoring torque moved the faces toward alignment faster, while greater damping reduced the swing past alignment. For a hypothetical latch, both the remaining angle and the speed at which the faces meet would matter. The model omits axis coupling, translation, disturbances and latch contact. Its assumed parameters and simulated trajectories establish neither capture nor hardware settling time.</p>
+</section><section class="case-section" id="documents"><h2>Deliverables</h2>
+<p><cite>Modeling Magnetic Alignment Dynamics in a Drone Payload Docking System</cite> · Clancy K. Crawford · April 9, 2026. Includes the derivation, response plots and MATLAB appendix.</p><details class="document-section"><summary>Final Technical Report <small>PDF</small></summary><div class="report-frame"><p><a href="Projects/MA442/MA442_Project_ClancyCrawford.pdf" target="_blank" rel="noopener" class="btn primary">View full report</a> <a href="Projects/MA442/MA442_Project_ClancyCrawford.pdf" download>Download PDF</a></p><template><object type="application/pdf" data="Projects/MA442/MA442_Project_ClancyCrawford.pdf#view=FitH" aria-label="Technical report"><a href="Projects/MA442/MA442_Project_ClancyCrawford.pdf">Open the PDF in your browser</a></object></template></div></details></section></div>
+</main>
+  <footer>
+    &copy; 2025&ndash;2026 Clancy Crawford. All rights reserved in my original work.
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Copyright &amp; Academic Use</a>
+    <a href="mailto:ckcrawford963@gmail.com">Contact</a>
+    <a class="back-to-top" href="#top">Back to the Top</a>
+  </footer>
+  <!-- Cloudflare Web Analytics -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c2c567655cc84a4aa548393a1a78a606"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>

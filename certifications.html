@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="style.css">
   <script src="site.js" defer></script>
-</head>
+<link rel="stylesheet" href="catalog/collection.css"></head>
 
 <body class="certifications-page">
 
@@ -28,13 +28,14 @@
 
     <!-- CERTIFICATIONS -->
     <section id="certifications" class="reveal">
-      <div class="research-block">
-        <h2>Certifications</h2>
+      <div class="credential-content">
+        <h1>Certifications</h1>
         <p>
           Technical, professional, productivity, and language credentials earned through formal
           assessments, certification exams, and documented proficiency records.
         </p>
-        <div class="evidence-links">
+        <div role="navigation" aria-label="On this page" class="study-nav"><a href="#professional">Professional &amp; Software Certifications</a><a href="#language">Language Proficiency</a></div>
+        <div class="credential-group" aria-labelledby="professional" role="group"><h3 class="section-subheading" id="professional">Professional &amp; Software Certifications</h3><div class="evidence-links">
           <a href="Accomplishments/microsoft-certifications-transcript.jpg" target="_blank"
             rel="noopener">View Microsoft certification transcript</a>
         </div>
@@ -76,7 +77,8 @@
             </p>
           </div>
 
-          <div class="certification-card featured">
+          </div></div>
+        <div class="credential-group" aria-labelledby="language" role="group"><h3 class="section-subheading" id="language">Language Proficiency</h3><div class="certifications-grid"><div class="certification-card featured">
             <h3>Seal of Biliteracy - Spanish</h3>
             <div class="certification-meta">Spanish AAPPL documentation - Hallsville High School</div>
             <p>
@@ -93,6 +95,7 @@
           </div>
         </div>
       </div>
+    </div>
     </section>
 
 </main>

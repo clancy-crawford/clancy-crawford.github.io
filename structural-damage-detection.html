@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Data-Driven Structural Damage Detection | Clancy Crawford</title>
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css?v=lunar-lyft-cdr">
+  <script src="site.js?v=lunar-lyft-cdr-viewer" defer></script>
+<script defer src="catalog/media.js"></script><link rel="stylesheet" href="catalog/viewers.css"><meta name="description" content="I parallelized finite element simulations on Vega, cutting runtime by 96.22% for 2,000 simulations. Our team used the resulting displacement and strain data to locate damage with 88.75% accuracy."><link rel="stylesheet" href="catalog/collection.css"><link rel="stylesheet" href="Projects/MA553/study.css"><script defer src="Projects/MA553/explorer.js"></script><script defer src="catalog/research.js"></script>
+</head>
+<body class="cislunar-page">
+  <header id="top" tabindex="-1" class="page-header">
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="experience.html">Experience</a>
+      <a class="active" href="projects.html">Projects</a>
+      <a href="research.html">Research</a>
+      <a href="resume.html">R&eacute;sum&eacute;</a>
+      <a href="certifications.html">Certifications</a>
+      <a href="awards.html">Accomplishments</a>
+    </nav>
+  </header>
+  <main><a class="cislunar-back" href="projects.html#structural-damage-detection">← All projects</a>
+<section class="cislunar-feature"><div class="cislunar-feature-copy"><p class="cislunar-eyebrow">MA 553 · High-Performance Scientific Computing</p><h1>Data-Driven Structural Damage Detection</h1><p class="project-subtitle">High-Performance FEM Simulation and Data-Driven Structural Damage Detection</p><p>Combining finite element simulations, parallel computing, and machine learning to predict structural damage location and severity while improving computational performance.</p><p class="project-meta">Completed · Fall 2026 · Embry-Riddle Aeronautical University<br>Clancy Crawford and Madeline Gorman</p><p><a class="btn primary" href="Projects/MA553/report.pdf">Full technical report</a> <a class="btn" href="#presentation">View final presentation</a></p></div><div class="cislunar-feature-art"><a href="Projects/MA553/figure-2.png"><img src="Projects/MA553/figure-2.png" alt="Original finite element plots of cantilever deformation and axial strain"></a></div></section><div class="ma-study">
+<div class="ma-metrics">
+<div><strong>26.77×</strong><span>Maximum measured speedup</span></div>
+<div><strong>96.22%</strong><span>Runtime reduction · 2,000 simulations</span></div>
+<div><strong>8,000</strong><span>Simulations in weak scaling study</span></div>
+<div><strong>88.75%</strong><span>Damage location accuracy · team result</span></div></div>
+<nav class="study-nav" aria-label="On this page"><a href="#overview">Project Overview</a><a href="#contributions">My Contributions</a><a href="#methodology">Methodology</a><a href="#results">Computational Results</a><a href="#damage-detection">Damage Detection</a><a href="#documentation">Deliverables</a></nav>
+<section class="case-section" id="overview">
+<h2>Project Overview</h2>
+<p>A small region of reduced stiffness can change a plate’s overall deflection only slightly. Our team used measurements distributed across the plate to ask a more specific question: which element lost stiffness, and by how much? Generating a labeled example required a new finite element solve for each damage scenario. I investigated how quickly MPI could build those datasets while making efficient use of the cluster.</p>
+<dl class="study-summary">
+<div><dt>Geometry and material</dt><dd>Two-dimensional cantilever plate, 1.0 m long, 0.2 m high and 0.01 m thick. Undamaged Young’s modulus of 70 GPa and Poisson’s ratio of 0.33.</dd></div>
+<div><dt>Load and discretization</dt><dd>1,000 N downward load. A 40 × 8 mesh of four-node quadrilaterals gives 320 elements, 369 nodes and 738 displacement degrees of freedom.</dd></div>
+<div><dt>Damage scenarios</dt><dd>One randomly selected element loses 10–70% of its stiffness in each simulation.</dd></div>
+<div><dt>Response measurements</dt><dd>738 nodal displacement components and 960 element strain components yield 1,698 numerical features per simulation.</dd></div></dl>
+</section>
+<section class="case-section" id="contributions">
+<h2>My Contributions</h2>
+<dl class="study-summary">
+<div><dt>MPI implementation</dt><dd>I implemented parallel dataset generation in Python with mpi4py. I assigned simulation IDs statically to processes, synchronized their starts and gathered results on the root process. Seeding by simulation ID kept each damage scenario reproducible as the number of processes changed.</dd></div>
+<div><dt>High-performance computing experiments</dt><dd>I ran strong and weak scaling experiments on Embry-Riddle’s Vega cluster using 1, 2, 4, 8, 16 and 32 MPI processes. I tested five fixed dataset sizes and a second workload that grew by 250 simulations for each additional process.</dd></div>
+<div><dt>Performance analysis</dt><dd>I compared runtime, speedup, efficiency, throughput, resource cost and overhead. I fitted Amdahl’s Law and selected the shortest measured runtime that retained at least 90% efficiency for each dataset.</dd></div>
+<div><dt>Technical documentation</dt><dd>I documented the MPI algorithm and performance measures, drew the implementation flowchart and prepared the scaling figures and numerical experiment tables.</dd></div></dl>
+<p>Madeline Gorman and I worked together on the structural damage investigation. The finite element model and Random Forest results are reported here as team results.</p>
+</section>
+<section class="case-section" id="methodology">
+<h2>Methodology</h2><ol class="ma-flow"><li>Finite element model</li><li>Randomized damage</li><li>MPI simulation</li><li>Labeled dataset</li><li>Random Forest classification and regression</li></ol>
+<p>The forward problem starts with a known stiffness loss and solves for displacement and strain. The inverse problem takes those measurements as inputs. A classifier predicts the damaged element and a regressor estimates its stiffness loss.</p>
+<details><summary>MPI implementation flowchart and governing equations</summary>
+<figure class="study-fig"><a href="Projects/MA553/figure-1.png"><img loading="lazy" src="Projects/MA553/figure-1.png" alt="MPI flowchart showing static distribution, independent rank-level solves, gathering and root reconstruction"></a><figcaption>Figure 1. MPI implementation and timing boundaries.</figcaption></figure>
+<p><i>E</i><sub>d</sub> = (1 − <i>d</i>)<i>E</i><sub>0</sub>, where <i>d</i> is fractional stiffness loss. The assembled system <i>Ku = f</i> gives displacement under the applied load.</p>
+<p>For <i>p</i> processes, speedup is <i>Sₚ = T₁/Tₚ</i>, efficiency is <i>Sₚ/p</i>, and resource cost is <i>pTₚ</i> in process-seconds. Amdahl’s model gives <i>Sₚ = 1/[f + (1 − f)/p]</i>, where <i>f</i> is the effective serial fraction.</p></details>
+</section>
+<section class="case-section" id="results">
+<h2>Computational Results</h2>
+<p>For 2,000 simulations, elapsed time fell from 176.085 seconds on one process to 12.130 seconds on 16. That is a 14.517× speedup and a 93.11% runtime reduction at 90.73% efficiency. Doubling the allocation again cut runtime to 6.648 seconds, a 96.22% reduction, while raising cost from 194.075 to 212.730 process-seconds.</p>
+<p><strong>What the timer measured.</strong> After synchronization, I timed damage generation, FEM solves, local result storage and MPI collection. I used the longest elapsed time across ranks. Mesh generation, workload distribution, reconstruction, sorting, export and Random Forest training fall outside this measurement.</p>
+<div id="ma-explorer">
+<h3>MPI performance explorer</h3>
+<p>Compare the 30 measured strong scaling configurations from Appendix A.</p>
+<div class="ma-select"><label>Simulations <select id="ma-size"><option value="100">100</option><option value="250">250</option><option value="500">500</option><option value="1000">1,000</option><option value="2000" selected>2,000</option></select></label><label>MPI processes <select id="ma-ranks"><option>1</option><option>2</option><option>4</option><option>8</option><option selected>16</option><option>32</option></select></label></div>
+<div id="ma-output" aria-live="polite"></div><svg id="ma-chart" viewBox="0 0 560 164" role="img" aria-label="Parallel efficiency by process count"></svg><noscript>For all configurations, see Tables A.3–A.7 in the linked technical report.</noscript></div>
+<p>The highest experimental speedup was 26.772× at 500 simulations on 32 processes. With a 90% efficiency requirement, eight processes gave the shortest qualifying runtime for 100, 250 and 500 simulations. The corresponding choice for 1,000 and 2,000 simulations was 16 processes.</p>
+<h3>Weak scaling on Vega</h3>
+<p>Holding the workload at 250 simulations per process increased the total workload 32-fold, from 250 to 8,000. Runtime rose 21.21%, from 21.858 to 26.495 seconds. At 32 processes, efficiency was 82.50% and throughput reached 301.944 simulations per second.</p>
+<details><summary>Weak scaling measurements and fitted speedup limits</summary>
+<div class="ma-table">
+<table><thead>
+<tr><th scope="col">MPI processes</th><th scope="col">Simulations</th><th scope="col">Runtime (s)</th><th scope="col">Efficiency (%)</th><th scope="col">Simulations/s</th></tr></thead><tbody>
+<tr><th scope="row">1</th><td>250</td><td>21.858</td><td>100.00</td><td>11.437</td></tr>
+<tr><th scope="row">2</th><td>500</td><td>22.088</td><td>98.96</td><td>22.637</td></tr>
+<tr><th scope="row">4</th><td>1,000</td><td>22.409</td><td>97.55</td><td>44.626</td></tr>
+<tr><th scope="row">8</th><td>2,000</td><td>22.954</td><td>95.23</td><td>87.131</td></tr>
+<tr><th scope="row">16</th><td>4,000</td><td>24.188</td><td>90.37</td><td>165.371</td></tr>
+<tr><th scope="row">32</th><td>8,000</td><td>26.495</td><td>82.50</td><td>301.944</td></tr></tbody></table></div>
+<figure class="study-fig"><a href="Projects/MA553/figure-13.png"><img loading="lazy" src="Projects/MA553/figure-13.png" alt="Measured strong scaling efficiency for five datasets and the 90% threshold"></a><figcaption>Figure 13. Strong scaling efficiency against the selected minimum.</figcaption></figure>
+<p>The fitted Amdahl models estimate the following theoretical limits as process count approaches infinity. The largest tested allocation was 32 processes.</p>
+<div class="ma-table">
+<table><thead>
+<tr><th scope="col">Simulations</th><th scope="col">Effective serial fraction</th><th scope="col">Theoretical speedup limit</th></tr></thead><tbody>
+<tr><th scope="row">100</th><td>0.0182</td><td>54.96×</td></tr>
+<tr><th scope="row">250</th><td>0.0067</td><td>148.45×</td></tr>
+<tr><th scope="row">500</th><td>0.0064</td><td>155.78×</td></tr>
+<tr><th scope="row">1,000</th><td>0.0075</td><td>134.02×</td></tr>
+<tr><th scope="row">2,000</th><td>0.0067</td><td>148.86×</td></tr></tbody></table></div></details>
+</section>
+<section class="case-section" id="damage-detection">
+<h2>Damage Detection</h2>
+<p>With more labeled simulations, the team’s classifier located damage more often and the regressor estimated stiffness loss more closely. The largest dataset evaluated by the Random Forest models contained 2,000 simulations. The 8,000-simulation run measured parallel performance.</p>
+<div class="ma-table">
+<table><thead>
+<tr><th scope="col">Simulations</th><th scope="col">Correct damage location</th><th scope="col">Severity MAE (percentage points)</th></tr></thead><tbody>
+<tr><th scope="row">100</th><td>20.00%</td><td>10.16</td></tr>
+<tr><th scope="row">250</th><td>26.00%</td><td>9.79</td></tr>
+<tr><th scope="row">500</th><td>55.00%</td><td>7.42</td></tr>
+<tr><th scope="row">1,000</th><td>69.50%</td><td>4.63</td></tr>
+<tr><th scope="row">2,000</th><td>88.75%</td><td>2.92</td></tr></tbody></table></div>
+<div class="ma-pair">
+<figure class="study-fig"><a href="Projects/MA553/figure-14.png"><img loading="lazy" src="Projects/MA553/figure-14.png" alt="Predicted versus actual severity and histogram of severity errors"></a><figcaption>Figure 14. Severity regression for 2,000 simulations.</figcaption></figure>
+<figure class="study-fig"><a href="Projects/MA553/figure-15.png"><img loading="lazy" src="Projects/MA553/figure-15.png" alt="Classifier accuracy rises and severity prediction error falls as dataset size increases"></a><figcaption>Figure 15. Location accuracy and severity error across all five datasets.</figcaption></figure></div>
+<h3>Limitations and future work</h3>
+<p>These results describe a simulated two-dimensional plate under constant loading with one damaged element. Testing multiple damage locations, varying loads and measurement noise would probe how well the method generalizes. Physical measurements would be needed to evaluate inspection performance. On the computing side, stiffness matrix assembly is a candidate for optimization, and process counts above 32 remain to be tested.</p>
+</section>
+<section class="case-section" id="documentation">
+<h2>Deliverables</h2>
+<p>Madeline Gorman and Clancy Crawford · MA 553 · Fall 2026. The report includes the numerical experiment tables and Python implementation listings in its appendices.</p>
+<details class="document-section"><summary>Final Technical Report <small>PDF</small></summary><div class="report-frame"><p><a href="Projects/MA553/report.pdf" target="_blank" rel="noopener" class="btn primary">View full report</a> <a href="Projects/MA553/report.pdf" download>Download PDF</a></p><template><object type="application/pdf" data="Projects/MA553/report.pdf#view=FitH" aria-label="Technical report"><a href="Projects/MA553/report.pdf">Open the PDF in your browser</a></object></template></div></details><div id="presentation"><details class="document-section" data-presentation="mpi" data-total="21"><summary>Final Presentation <small>21 slides · PPTX and PDF</small></summary><div class="deck-content"><div class="slide-files"><a href="Projects/Rendered/mpi/slides.pdf" target="_blank" rel="noopener">View PDF</a> <a href="Projects/Rendered/mpi/slides.pdf" download>Download PDF</a> <a href="Projects/MA553/presentation.pptx" download>Download PowerPoint (PPTX)</a></div></div></details></div></section></div>
+</main>
+  <footer>
+    &copy; 2025&ndash;2026 Clancy Crawford. All rights reserved in my original work.
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Copyright &amp; Academic Use</a>
+    <a href="mailto:ckcrawford963@gmail.com">Contact</a>
+    <a class="back-to-top" href="#top">Back to the Top</a>
+  </footer>
+  <!-- Cloudflare Web Analytics -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c2c567655cc84a4aa548393a1a78a606"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>

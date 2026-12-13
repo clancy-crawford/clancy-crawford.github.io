@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Aircraft Analysis &amp; Redesign | Clancy Crawford</title>
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css?v=lunar-lyft-cdr">
+  <script src="site.js?v=lunar-lyft-cdr-viewer" defer></script>
+<script defer src="catalog/media.js"></script><link rel="stylesheet" href="catalog/viewers.css"><meta name="description" content="I designed the six-occupant aircraft configuration, built the geometry and mass-property workbook, and generated its engineering drawings in MATLAB. Our team evaluated performance and static stability at three flight conditions."><link rel="stylesheet" href="catalog/collection.css"><link rel="stylesheet" href="Projects/AE413/study.css"><script defer src="Projects/AE413/conditions.js"></script><script defer src="catalog/research.js"></script>
+</head>
+<body class="cislunar-page">
+  <header id="top" tabindex="-1" class="page-header">
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="experience.html">Experience</a>
+      <a class="active" href="projects.html">Projects</a>
+      <a href="research.html">Research</a>
+      <a href="resume.html">R&eacute;sum&eacute;</a>
+      <a href="certifications.html">Certifications</a>
+      <a href="awards.html">Accomplishments</a>
+    </nav>
+  </header>
+  <main><a class="cislunar-back" href="projects.html#ae413">← All projects</a>
+<section class="cislunar-feature"><div class="cislunar-feature-copy"><p class="cislunar-eyebrow">AE 413 · Aircraft Stability and Control</p><h1>Aircraft Analysis &amp; Redesign</h1><p>I designed and modeled a six-occupant aircraft within prescribed geometry, mass and propulsion limits. My Excel workbook and MATLAB model supplied the configuration our team used for performance calculations and Digital DATCOM stability analysis.</p><p class="project-meta">Completed · Fall 2026 · Embry-Riddle Aeronautical University<br>Clancy Crawford and Matthew LeRoy</p><a class="btn primary" href="Projects/AE413/report.pdf">View Full Technical Report</a></div><div class="cislunar-feature-art"><img src="Projects/AE413/figure-1.webp" alt="Original MATLAB isometric drawing of the low-wing tractor-propeller aircraft"></div></section><div class="ae-study">
+<dl class="study-summary">
+<div><dt>6</dt><dd>Occupants</dd></div>
+<div><dt>25 ft</dt><dd>Wingspan</dd></div>
+<div><dt>4,095 lbf</dt><dd>Estimated design weight</dd></div>
+<div><dt>3</dt><dd>Evaluated DATCOM conditions</dd></div></dl>
+<nav class="study-nav" aria-label="On this page"><a href="#configuration">Aircraft Configuration</a><a href="#contributions">My Contributions</a><a href="#geometry">Computational Geometry</a><a href="#stability">Stability Analysis</a><a href="#verification">Design Verification</a><a href="#documentation">Deliverables</a></nav>
+<section class="case-section" id="configuration">
+<h2>Aircraft Configuration</h2>
+<p>The final configuration places a single tractor propeller ahead of the fuselage, with a low wing and conventional tail. The dimensions and mass below are design estimates.</p>
+<div class="configuration-pair"><div class="ae-table">
+<table><thead>
+<tr><th scope="col">Parameter</th><th scope="col">Project requirement</th><th scope="col">Final design</th></tr></thead><tbody>
+<tr><th scope="row">Wing area</th><td>120–150 ft²</td><td>140 ft²</td></tr>
+<tr><th scope="row">Wingspan</th><td>20–30 ft</td><td>25 ft</td></tr>
+<tr><th scope="row">Mean aerodynamic chord</th><td>4–6 ft</td><td>5.623 ft</td></tr>
+<tr><th scope="row">Aircraft mass</th><td>3,500–5,000 lbm</td><td>4,095 lbm</td></tr>
+<tr><th scope="row">Fuselage length</th><td>25–45 ft</td><td>35 ft</td></tr>
+<tr><th scope="row">Occupants</th><td>6</td><td>6</td></tr>
+<tr><th scope="row">Wing sweep</th><td>Greater than 5°</td><td>10°</td></tr>
+<tr><th scope="row">Positive wing dihedral</th><td>1–5°</td><td>3°</td></tr>
+<tr><th scope="row">Maximum thrust</th><td>3,000–5,000 N</td><td>4,000 N</td></tr></tbody></table></div><div class="project-image-wrap media-browser"><a class="media-view" data-enlarge href="Projects/AE413/figure-1.webp"><img src="Projects/AE413/figure-1.webp" loading="lazy" alt="Isometric aircraft drawing from the MATLAB geometry model"></a><a class="media-view" data-enlarge href="Projects/AE413/figure-2.webp"><img src="Projects/AE413/figure-2.webp" loading="lazy" alt="Top aircraft drawing from the MATLAB geometry model"></a><a class="media-view" data-enlarge href="Projects/AE413/figure-3.webp"><img src="Projects/AE413/figure-3.webp" loading="lazy" alt="Lateral aircraft drawing from the MATLAB geometry model"></a><a class="media-view" data-enlarge href="Projects/AE413/figure-4.webp"><img src="Projects/AE413/figure-4.webp" loading="lazy" alt="Rear aircraft drawing from the MATLAB geometry model"></a></div></div>
+<p>The wing uses a NACA 2412 airfoil. The horizontal tail has 55 ft² of planform area and the exposed vertical tail has 23 ft². The estimated center of gravity lies 17.9162 ft aft of the nose.</p></section>
+<section class="case-section" id="contributions">
+<h2>My Engineering Contributions</h2>
+<dl class="study-summary">
+<div><dt>Aircraft configuration and redesign</dt><dd>I established the dimensions and positions of the wing, fuselage and tail surfaces to accommodate six occupants within the project constraints.</dd></div>
+<div><dt>Excel geometry and mass properties</dt><dd>I built the workbook that connects component dimensions, fuselage stations and component weights to the aircraft center of gravity, aerodynamic centers and moment arms. Matthew used the same geometry reference for the stability analysis.</dd></div>
+<div><dt>MATLAB computational geometry</dt><dd>I converted workbook parameters into positioned lifting surfaces and interpolated elliptical fuselage sections. The model generated the dimensioned aircraft views and located the center of gravity and aerodynamic centers in a common coordinate system.</dd></div>
+<div><dt>Technical report integration</dt><dd>I prepared the final report, integrating the configuration, engineering drawings, performance calculations, stability analyses, verification and appendices.</dd></div></dl>
+<p>Matthew LeRoy selected the airfoils, calculated aerodynamic properties and static stability, prepared and ran the DATCOM cases, and compared them with the analytical predictions. We shared the lift, drag, thrust and stall calculations and reconciled the vertical-tail geometry conventions.</p></section>
+<section class="case-section" id="geometry">
+<h2>Computational Geometry</h2>
+<p>The design requirements set the geometry limits. I entered the component dimensions and weights in Excel, then used those parameters in MATLAB to construct the NACA profiles, interpolate the fuselage cross sections at 14 stations and position the components. The engineering drawings gave us a common reference for the aerodynamic analysis.</p>
+
+<h3>Reconciling two vertical-tail references</h3>
+<p>We traced the apparent discrepancy to where each model measures the root chord. The exposed fin is 5 ft high with a 6.1333 ft root chord and a 3.0667 ft tip chord. Extending its linear taper 1 ft below the fuselage surface gives DATCOM a 6 ft theoretical height and a 6.7467 ft root chord. The theoretical area is 29.44 ft². At the fuselage surface, both representations yield the same 23 ft² exposed fin.</p></section>
+<section class="case-section" id="stability">
+<h2>Stability Analysis</h2>
+<h3>DATCOM flight conditions</h3>
+<div class="case-pair"><div id="ae-cases"><label hidden>Flight condition <select><option value="1">Case 1 · 2,500 ft · Mach 0.15</option><option value="2" selected>Case 2 · 4,500 ft · Mach 0.20</option><option value="3">Case 3 · 6,500 ft · Mach 0.25</option></select></label>
+<div class="ae-table">
+<table><thead>
+<tr><th scope="col">Parameter</th><th scope="col">Case 1</th><th scope="col">Case 2</th><th scope="col">Case 3</th></tr></thead><tbody>
+<tr><th scope="row">Altitude (ft)</th><td>2,500</td><td>4,500</td><td>6,500</td></tr>
+<tr><th scope="row">Mach</th><td>0.15</td><td>0.20</td><td>0.25</td></tr>
+<tr><th scope="row">Angle of attack (°)</th><td>10.012</td><td>5.595</td><td>3.251</td></tr>
+<tr><th scope="row">Tail incidence (°)</th><td>−5.881</td><td>−4.823</td><td>−3.047</td></tr>
+<tr><th scope="row">Lift, C<sub>L</sub></th><td>0.961</td><td>0.582</td><td>0.402</td></tr>
+<tr><th scope="row">Drag, C<sub>D</sub></th><td>0.068</td><td>0.042</td><td>0.031</td></tr>
+<tr><th scope="row">Pitching moment, C<sub>m</sub></th><td>0.0000</td><td>0.0001</td><td>0.0000</td></tr>
+<tr><th scope="row">Pitch, C<sub>mα</sub> (rad⁻¹)</th><td>−1.154</td><td>−2.192</td><td>−2.329</td></tr>
+<tr><th scope="row">Yaw, C<sub>nβ</sub> (rad⁻¹)</th><td>0.02616</td><td>0.02049</td><td>0.01765</td></tr>
+<tr><th scope="row">Roll, C<sub>lβ</sub> (rad⁻¹)</th><td>−0.16850</td><td>−0.11980</td><td>−0.09918</td></tr>
+<tr><th scope="row">Static margin (% MAC)</th><td>19.70</td><td>38.89</td><td>43.98</td></tr></tbody></table></div></div>
+<div><h3>Stability across all three cases</h3><p>Matthew evaluated the shared geometry with component-based calculations and Digital DATCOM. All three cases showed a restoring pitch response to increased angle of attack (longitudinal), a positive yaw derivative in sideslip (directional), and a negative rolling-moment derivative in sideslip (lateral). Tail incidence was adjusted independently for each condition to achieve trim.</p>
+</div></div><h3>Analytical comparison at 4,500 ft and Mach 0.20</h3>
+<div class="ae-table">
+<table><thead>
+<tr><th scope="col">Parameter</th><th scope="col">Analytical</th><th scope="col">DATCOM</th></tr></thead><tbody>
+<tr><th scope="row">Lift coefficient</th><td>0.58231</td><td>0.582</td></tr>
+<tr><th scope="row">Drag coefficient</th><td>0.06022</td><td>0.042</td></tr>
+<tr><th scope="row">Lift-curve slope (rad⁻¹)</th><td>4.56618</td><td>5.637</td></tr>
+<tr><th scope="row">Pitch stability derivative (rad⁻¹)</th><td>−2.76011</td><td>−2.192</td></tr>
+<tr><th scope="row">Yaw stability derivative (rad⁻¹)</th><td>0.07219</td><td>0.02049</td></tr>
+<tr><th scope="row">Roll stability derivative (rad⁻¹)</th><td>−0.09331</td><td>−0.11980</td></tr>
+<tr><th scope="row">Neutral point aft of nose (ft)</th><td>21.3152</td><td>20.1028</td></tr>
+<tr><th scope="row">Static margin (% MAC)</th><td>60.45</td><td>38.89</td></tr></tbody></table></div>
+<p>Both methods placed the neutral point aft of the center of gravity and predicted restoring moments in all three axes. The largest relative difference was the directional derivative, 252.32% using DATCOM as the denominator. The vertical tail’s stabilizing contribution and the fuselage’s destabilizing contribution partly cancel, making the net estimate sensitive to the component models.</p></section>
+<section class="case-section" id="verification">
+<h2>Design Verification</h2>
+<p>The design met the listed configuration requirements. At Case 2, we estimated a stall speed of 44.00 m/s against an operating speed of about 67.00 m/s. Estimated available thrust (2,671.27 N) exceeded analytical drag (1,883.81 N).</p>
+<p>All three simulated conditions met the assessed static stability and numerical lift and pitching-moment equilibrium criteria. Trim depended on the selected tail incidence and angle of attack, particularly in Case 1. Large positive static margins may increase control effort. At Mach 0.10 and 4,500 ft the required lift coefficient is about 2.33, above the assumed maximum of 1.35. Establishing the usable envelope would require additional control-surface, propulsion and aerodynamic analysis.</p></section>
+<section class="case-section" id="documentation">
+<h2>Project Deliverables</h2>
+<h3>Aircraft Design, Simulation and Analysis</h3>
+<p>Matthew LeRoy and Clancy Crawford · December 7, 2026. The complete final report includes the geometry, supporting calculations, MATLAB code and DATCOM results.</p>
+<details class="document-section"><summary>Final Technical Report <small>PDF</small></summary><div class="report-frame"><p><a href="Projects/AE413/report.pdf" target="_blank" rel="noopener" class="btn primary">View full report</a> <a href="Projects/AE413/report.pdf" download>Download PDF</a></p><template><object type="application/pdf" data="Projects/AE413/report.pdf#view=FitH" aria-label="Technical report"><a href="Projects/AE413/report.pdf">Open the PDF in your browser</a></object></template></div></details></section></div>
+</main>
+  <footer>
+    &copy; 2025&ndash;2026 Clancy Crawford. All rights reserved in my original work.
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Copyright &amp; Academic Use</a>
+    <a href="mailto:ckcrawford963@gmail.com">Contact</a>
+    <a class="back-to-top" href="#top">Back to the Top</a>
+  </footer>
+  <!-- Cloudflare Web Analytics -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c2c567655cc84a4aa548393a1a78a606"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>

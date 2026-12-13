@@ -1,3 +1,9 @@
+/* Shared interior-page type scale, based on Experience. */
+:root {
+  --page-title-size: clamp(2rem, 4vw, 3.5rem);
+  --section-title-size: clamp(1.05rem, 1.55vw, 1.32rem);
+  --entry-title-size: clamp(1.2rem, 1.8vw, 1.6rem);
+}
 :root {
   --deep-plum: #2b0a28;
   --maroon: #b12a4a;
@@ -388,7 +394,7 @@ section p {
   margin-top: clamp(20px, 3vw, 36px);
 }
 
-.research-work-button {
+:is(.research-work-button, .study-nav a) {
   min-height: 52px;
   max-width: 100%;
   border: 1px solid var(--line);
@@ -410,6 +416,10 @@ section p {
   transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
 }
 
+.study-nav a:hover,
+.study-nav a:focus-visible,
+.study-nav a[aria-current="location"],
+.research-work-button:focus-visible,
 .research-work-button:hover,
 .research-work-button.active {
   transform: translateY(-2px);
@@ -1736,8 +1746,8 @@ footer > a:not(.back-to-top) {
   margin-bottom: 0;
 }
 
-.experience-page #experience > h2 {
-  font-size: clamp(2rem, 4vw, 3.5rem);
+.experience-page #experience > h1 {
+  font-size: var(--page-title-size);
   line-height: 1.05;
 }
 
@@ -2083,7 +2093,7 @@ footer > a:not(.back-to-top) {
 }
 
 @media (max-width: 900px) {
-  .research-work-button {
+  :is(.research-work-button, .study-nav a) {
     width: 100%;
     justify-content: flex-start;
     padding-top: 14px;
@@ -2293,7 +2303,7 @@ footer > a:not(.back-to-top) {
     padding: 18px;
   }
 
-  .research-work-button {
+  :is(.research-work-button, .study-nav a) {
     width: 100%;
   }
 
@@ -2314,7 +2324,9 @@ footer > a:not(.back-to-top) {
 }
 .legal-page .research-block { margin-top: 0; }
 .legal-page h1 {
-  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-size: var(--page-title-size);
+  font-weight: 950;
+  text-transform: uppercase;
   line-height: 1.2;
   margin-bottom: 16px;
 }
