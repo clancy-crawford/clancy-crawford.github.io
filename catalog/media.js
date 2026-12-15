@@ -175,6 +175,8 @@ for (const deck of document.querySelectorAll(".original-deck, #orbital .deck, [d
     const item = document.createElement("a");
     item.href = deck.dataset.slides ? deck.dataset.slides+"/"+(i+1)+".webp" :
       (deck.dataset.deck || "Projects/Cislunar/cdr-slides")+"/slide-"+String(i+1).padStart(2,"0")+".webp";
+    const version = deck.closest("[data-slide-version]")?.dataset.slideVersion;
+    if (version) item.search = "?v=" + encodeURIComponent(version);
     item.title = title+" · Slide "+(i+1);
     return item;
   });
