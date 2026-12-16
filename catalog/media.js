@@ -54,7 +54,7 @@ for (const gallery of document.querySelectorAll(".media-browser")) {
 // Download the renderer and the report only on first expansion.
 async function mountReport(frame) {
   const template = frame.querySelector("template");
-  const source = frame.querySelector("a[download]").href;
+  const source = (frame.querySelector("a[download]") || frame.closest(".resume-file").querySelector("a[download]")).href;
   const panel = document.createElement("div");
   panel.setAttribute("aria-live","polite");
   panel.textContent = "Loading report…";
