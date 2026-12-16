@@ -2129,6 +2129,22 @@ footer > a:not(.back-to-top) {
     display: none;
   }
 
+  /* Keep the scroll position visible even on phones with overlay scrollbars. */
+  header > nav {
+    scroll-padding-inline: 24px;
+  }
+
+  header > nav.has-overflow {
+    background: linear-gradient(var(--link),var(--link)) var(--nav-position) calc(100% - 5px) / var(--nav-size) 3px no-repeat,
+                linear-gradient(#ffffff40,#ffffff40) center calc(100% - 5px) / 100% 3px no-repeat;
+    mask-image: linear-gradient(to right, transparent, black var(--fade-left), black calc(100% - var(--fade-right)), transparent);
+  }
+
+  header > nav a:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: -4px;
+  }
+
   nav a {
     flex: 0 0 auto;
   }

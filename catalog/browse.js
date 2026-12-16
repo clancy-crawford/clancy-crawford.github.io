@@ -9,7 +9,7 @@ const normalize = text => text.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 const entries = [...document.querySelectorAll("[data-record]")].map(node => {
   const data = JSON.parse(node.dataset.record);
   const words = normalize([node.textContent, data.title, ...data.discipline, ...data.area, ...data.tools, ...data.type, ...data.topics, ...data.courses, ...data.courses.map(c => c.replaceAll(" ", ""))].join(" "));
-  return {node, data, words};
+  return {node, data, words, tokens: new Set(words.split(" "))};
 });
 
 function compare(a, b) {
@@ -45,13 +45,13 @@ function showCategory() {
 }
 
 function update() {
-  const terms = normalize(search.value).split(" ");
+  const terms = normalize(search.value).split(" ").filter(Boolean);
   const tag = valueLabel.hidden ? "" : value.value;
   let total = 0, featured = 0;
-  for (const {node, data, words} of entries.sort((a,b) => compare(a.data,b.data))) {
+  for (const {node, data, words, tokens} of entries.sort((a,b) => compare(a.data,b.data))) {
     const inFeatured = Boolean(data.rank && sort.value === "featured");
     (inFeatured ? featuredList : collection).append(node);
-    node.hidden = !terms.every(term => words.includes(term)) || (tag !== "" && !data[mode.value].includes(tag));
+    node.hidden = !terms.every(term => term.length <= 3 ? tokens.has(term) : words.includes(term)) || (tag !== "" && !data[mode.value].includes(tag));
     if (!node.hidden) {
       total++;
       if (inFeatured) featured++;

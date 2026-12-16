@@ -330,3 +330,32 @@ function updateSectionLinks() {
 }
 window.addEventListener('DOMContentLoaded', updateSectionLinks);
 window.addEventListener('hashchange', updateSectionLinks);
+
+// The main navigation scrolls horizontally on narrow screens only.
+function setupMobileNavigation() {
+  const nav = document.querySelector('header > nav');
+  if (!nav) return;
+  const mobile = matchMedia('(max-width: 720px)');
+  function updateEdges() {
+    const range = nav.scrollWidth - nav.clientWidth;
+    const overflow = mobile.matches && range > 1;
+    nav.classList.toggle('has-overflow', overflow);
+    if (!overflow) return;
+    const offset = Math.max(0, Math.min(range, nav.scrollLeft));
+    nav.style.setProperty('--nav-position', (100 * offset / range) + '%');
+    nav.style.setProperty('--nav-size', (100 * nav.clientWidth / nav.scrollWidth) + '%');
+    nav.style.setProperty('--fade-left', offset > 1 ? '24px' : '0px');
+    nav.style.setProperty('--fade-right', range - offset > 1 ? '24px' : '0px');
+  }
+  nav.addEventListener('scroll', updateEdges, {passive:true});
+  nav.addEventListener('focusin', event => {
+    if (mobile.matches && event.target.matches('a:focus-visible')) {
+      event.target.scrollIntoView({inline:'nearest', block:'nearest', behavior:'instant'});
+    }
+  });
+  new ResizeObserver(updateEdges).observe(nav);
+  mobile.addEventListener('change', updateEdges);
+  document.fonts.ready.then(updateEdges);
+  updateEdges();
+}
+window.addEventListener('DOMContentLoaded', setupMobileNavigation);
