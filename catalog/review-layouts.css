@@ -13,9 +13,12 @@
 .editorial-masthead .editorial-heading { font-size: clamp(2rem, 5vw, 4.5rem); line-height: 1; margin: 0 0 1.4rem; }
 .editorial-grid { grid-template-columns: repeat(12,minmax(0,1fr)); }
 .editorial-grid .accomplishment-card { grid-column: span 6; display: flex; flex-direction: column; min-width: 0; }
-.editorial-grid .accomplishment-card:nth-child(4n+1) { grid-column: span 7; }
-.editorial-grid .accomplishment-card:nth-child(4n+2) { grid-column: span 5; }
+.editorial-grid .accomplishment-card:nth-child(4n+1 of :where(:not(.fundraising))) { grid-column: span 7; }
+.editorial-grid .accomplishment-card:nth-child(4n+2 of :where(:not(.fundraising))) { grid-column: span 5; }
 .editorial-grid .accomplishment-kicker { margin-top: 1.2rem; }
+.editorial-grid .accomplishment-card.fundraising { grid-column: 1 / -1; }
+.editorial-grid .fundraising .accomplishment-kicker { margin-top: 0; }
+.editorial-grid .fundraising p { max-width: none; margin-bottom: 0; }
 .editorial-grid h3 { font-size: clamp(1.35rem,2.3vw,2.15rem); line-height: 1.13; margin: .45rem 0; }
 .editorial-grid .evidence-preview { display: block; width: 100%; height: clamp(180px,21vw,310px); }
 .editorial-grid .evidence-preview img { width: 100%; height: 100%; object-fit: contain; }
