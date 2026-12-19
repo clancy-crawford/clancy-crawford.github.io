@@ -26,6 +26,15 @@
       '<defs><linearGradient id="heat-flow"><stop stop-color="#ffce79"/><stop offset=".55" stop-color="#ae3150"/><stop offset="1" stop-color="#441e43"/></linearGradient></defs><path d="M32 18L58 6H155L130 18ZM130 18L155 6V36L130 49Z" fill="#783659"/><rect x="32" y="18" width="98" height="31" fill="url(#heat-flow)"/><path d="M43 24v16m6-16v16m6-16v16"/><path class="heat" stroke="#ffe08a" d="M66 25q-6 9 0 16m6-16q-6 9 0 16"/>'],
     'rc-aircraft':['Looping flight','','M18 43H99C135 43 134 15 99 15S64 43 99 43H170',plane.replace('<path','<path transform="scale(.7)"')],
     'numerical-odes':['Numerical approximation','<path d="M8 5V51H181" opacity=".45"/><path class="exact" stroke="#ffadd5"/><path class="approx" stroke="#ffe08a" stroke-dasharray="4 3"/>'],
+    'portfolio-website':['Code to homepage',
+      '<rect x="41" y="3" width="104" height="52" rx="5" fill="#311930"/><path d="M41 14H145"/>'+
+      '<path d="M48 9h1m5 0h1m5 0h1" stroke="#ffafbf" stroke-width="3"/>'+
+      '<g class="source" stroke-width="2.6"><path d="M52 23h44"/><path stroke="#ffafbf" d="M60 30h68"/>'+
+      '<path stroke="#d4aeff" d="M60 37h49"/><path d="M52 44h25"/></g>'+
+      '<g class="homepage" stroke="none"><rect x="48" y="20" width="90" height="29" rx="2" fill="#872e49"/>'+
+      '<path d="M54 27h38" stroke="#fff7e9" stroke-width="4"/><path d="M54 34h46" stroke="#ffafbf" stroke-width="2"/>'+
+      '<rect x="54" y="39" width="23" height="5" rx="2.5" fill="#ffdf91"/>'+
+      '<circle cx="121" cy="30" r="6" fill="#ffeace"/><path d="M111 45a10 8 0 0 1 20 0Z" fill="#d4aeff"/></g>'],
     'fuel-grinder':['Gear motion',gear(77,21,14)+gear(113,15,10)]
   };
   function streams(tunnel){
@@ -85,7 +94,14 @@
         const angle=Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI;
         part('.traveller').setAttribute('transform',`translate(${p.x} ${p.y}) rotate(${angle})`);
       }
-      if(id==='structural-damage-detection'){
+      if(id==='portfolio-website'){
+        const reveal=Math.min(1,Math.max(0,(t-.52)*4));
+        part('.source').setAttribute('opacity',1-reveal);
+        key.querySelectorAll('.source path').forEach((line,i)=>{
+          line.setAttribute('stroke-dasharray',80*Math.min(1,Math.max(0,(t-.11*i)*6))+' 90');
+        });
+        part('.homepage').setAttribute('opacity',reveal);
+      } else if(id==='structural-damage-detection'){
         const wave=Array.from({length:121},(_,i)=>{
           const u=i/120;
           return (7+172*u)+','+(29+18*Math.sin(Math.PI*u)*Math.sin(5*Math.PI*u-4*Math.PI*t));
@@ -105,7 +121,7 @@
       key.querySelectorAll('.gear').forEach((g,i)=>g.setAttribute('transform','rotate('+(i?9-t*504:t*360)+')'));
       key.querySelectorAll('.mag').forEach((g,i)=>g.setAttribute('transform','rotate('+((i?-1:1)*35*Math.exp(-5*t)*Math.cos(10*t))+')'));
     }
-    const rest = route ? .12 : .18;
+    const rest = id==='portfolio-website' ? 1 : route ? .12 : .18;
     let frame, visible = false;
     function stop(){
       cancelAnimationFrame(frame);
