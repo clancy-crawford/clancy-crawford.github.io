@@ -17,6 +17,9 @@
 <script defer src="catalog/orbit.js"></script>
 <link rel="stylesheet" href="catalog/celestial.css">
 <script defer src="catalog/celestial.js"></script>
+<link rel="stylesheet" href="catalog/about.css">
+<script defer src="catalog/about.js"></script>
+<noscript><style>#about{opacity:1;transform:none}#about #journey-story span,#about #degree-projects .discipline{display:block;grid-area:auto;visibility:visible;pointer-events:auto;margin:.5rem 0}#about .degree-map{display:none}#about .degree-explorer{display:block}</style></noscript>
 </head>
 
 <body class="home-page">
@@ -106,7 +109,7 @@
 <article class="feature-entry capstone-card"><div class="capstone-art"><img src="Projects/Cislunar/pdr-2026/assembly.webp" alt="Lunar Lyft preliminary vehicle assembly in SOLIDWORKS"></div><div class="capstone-copy"><p class="cislunar-eyebrow">Aerospace Engineering</p><h3>Lunar Lyft</h3><p>A two-semester lunar transportation capstone in which I developed graphical concepts of operations, evaluated mission architecture trade studies, and prepared mass properties, performance documentation, preliminary hazard analysis, scheduling, and budgeting.</p>
 <p class="cislunar-meta">Preliminary Design — Completed, December 2026<br>Detailed Design — Upcoming, Spring 2027</p>
 <a class="btn primary" href="cislunar-transportation.html">Explore the project →</a></div></article>
-<article class="feature-entry capstone-card"><div class="capstone-art chaos">
+<article class="feature-entry capstone-card" id="math-capstone"><div class="capstone-art chaos">
   <canvas tabindex="0" aria-label="Illustrative Lorenz attractor. Drag or use the left and right arrow keys to rotate.">Illustrative Lorenz attractor</canvas>
   <div class="term-stamp">Spring 2027</div><button type="button" aria-label="Pause Lorenz trajectory">Ⅱ</button>
   <div class="chaos-label">Lorenz attractor · Illustrative math demo</div>
@@ -116,26 +119,115 @@
 </div></section>
 
     <!-- ABOUT -->
-    <section id="about" class="reveal">
+    <section id="about" class="reveal" aria-labelledby="about-title">
       <div class="research-block">
-        <h2>About Me</h2>
-        <p>
-          Before transferring to Embry-Riddle, I earned two Associate degrees at John Wood
-          Community College while competing as a
-          <a href="https://www.johnwoodblazers.com/sports/wvball/2022-23/bios/crawford_clancy_hgoj" target="_blank" rel="noopener">collegiate volleyball player</a>
-          and serving in multiple
-          leadership roles, including Vice President of Phi Theta Kappa and S.T.E.M. Club.
-          At ERAU, I served as Club Volleyball Treasurer (Fall 2024 – Fall 2026) and remain involved in organizations
-          focused on space exploration and engineering.
-        </p>
-        <p>
-          Long term, I hope to push the boundaries of what’s physically possible. I want to combine aerospace engineering
-          and computational mathematics to model and simulate propulsion and space systems using high-performance scientific computing.
-        </p>
+        <div class="about-profile">
+          <div>
+            <h2 id="about-title">About Me</h2>
+            <p>I study aerospace engineering and computational mathematics at Embry-Riddle Aeronautical University and expect to graduate in May 2027. I want to combine both fields to model and simulate propulsion and space systems using high-performance scientific computing.</p>
+            <p>At John Wood Community College, I was a <a href="https://www.johnwoodblazers.com/sports/wvball/2022-23/bios/crawford_clancy_hgoj" target="_blank" rel="noopener">collegiate volleyball player</a> and served as Vice President of Phi Theta Kappa and S.T.E.M. Club. At ERAU, I served as Club Volleyball Treasurer (Fall 2024 – Fall 2026) and remain involved in organizations focused on space exploration and engineering.</p>
+          </div>
+          <button type="button" class="personal-mark" aria-label="Trace the signature on Clancy Crawford’s 2027 mission patch with interlocking rose and gold Cs and a slanted signature stroke">
+            <svg viewBox="0 0 400 400" aria-hidden="true"><path d="M169 99Q183 213 204 299" pathLength="1" fill="none" stroke="#fff9e7" stroke-width="9" stroke-linecap="round"/><path d="M195 77l6 22 19 5-19 5-6 23-6-23-19-5 19-5Z" fill="#fff"/></svg>
+          </button>
+        </div>
+        <div id="academic-journey" class="about-part">
+          <h3>Academic Journey</h3>
+          <div class="journey" role="group" aria-label="Choose an academic milestone">
+            <svg class="flight-plan" aria-hidden="true" fill="none" stroke-linecap="round" stroke-width="2">
+              <path/><path class="aero"/><path class="math"/><path/>
+            </svg>
+            <button type="button" class="waypoint start" aria-pressed="false" aria-controls="journey-story">
+              <span class="pin"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M6 37H42M10 32H16M21 32H27M32 32H38" stroke="#ffda95"/><path d="M6 20l5-1 6 4 7-3-9-7 4-2 13 6q8-4 10-1t-8 6l-21 6Z" fill="#9d4f75"/></svg></span>
+              <span class="way-copy"><strong>High School</strong><span>An early start with college credit</span></span>
+            </button>
+            <button type="button" class="waypoint college" aria-pressed="true" aria-controls="journey-story">
+              <span class="pin"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="24" cy="24" r="19" fill="#fbe7d6"/><g stroke="#71344d" fill="none"><path d="M24 24Q14 17 19 6M24 24Q33 19 43 24M24 24Q24 35 13 39"/><path d="M10 11Q7 28 22 32M8 29q5 7 11 7M22 15q8-2 18 1M25 10l9 0M30 26q0 9-9 17M37 29l-5 12"/></g></svg></span>
+              <span class="way-copy"><strong>John Wood Community College</strong><span>Student-athlete · Two associate degrees</span></span>
+            </button>
+            <button type="button" class="waypoint transfer" aria-pressed="false" aria-controls="journey-story">
+              <span class="pin"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><g transform="rotate(28 24 24)"><path d="M24 3Q20 6 21 18L4 29V33L21 27L22 38L16 43V45L24 43L32 45V43L26 38L27 27L44 33V29L27 18Q28 6 24 3Z" fill="#b583a6"/><path d="M22 13H26"/></g></svg></span>
+              <span class="way-copy"><strong>Embry-Riddle Aeronautical University</strong><span>Transfer · Daytona Beach, FL</span></span>
+            </button>
+            <button type="button" class="waypoint aero" aria-pressed="false" aria-controls="journey-story">
+              <span class="pin"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><g transform="rotate(25 24 24)"><path d="M20 33l4 12 4-12Z" fill="#ffdf9c"/><path d="M18 21l-6 10v6l9-6h6l9 6v-6l-6-10Z" fill="#b42d56"/><path d="M24 3Q13 15 19 32H29Q35 15 24 3Z" fill="#fbdac8"/><path d="M20 10h8M19 28h10" stroke="#bb4869"/><circle cx="24" cy="19" r="4" fill="#4e2745"/></g></svg></span>
+              <span class="way-copy"><strong>B.S. Aerospace Engineering</strong><span>Rocket Propulsion Track</span></span>
+            </button>
+            <button type="button" class="waypoint math" aria-pressed="false" aria-controls="journey-story">
+              <span class="pin"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 24H44M24 4V44" opacity=".52"/><path class="math-curve" d="M24 24C46 -12 50 52 24 24S2 60 24 24Z" stroke-width="2.6"/></svg></span>
+              <span class="way-copy"><strong>B.S. Computational Mathematics</strong><span>Engineering Applications</span></span>
+            </button>
+            <button type="button" class="waypoint arrival" aria-pressed="false" aria-controls="journey-story">
+              <span class="pin"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><ellipse rx="21" ry="8" cx="24" cy="24" transform="rotate(-32 24 24)"/><circle cx="24" cy="24" r="11" fill="#643153"/><path d="M11 31Q18 32 37 17"/><circle cx="38" cy="12" r="3" fill="#ffdb99"/><path d="M13 6v8m-4-4h8"/></svg></span>
+              <span class="way-copy"><strong>May 2027</strong><span>Expected graduation · Both bachelor’s degrees</span></span>
+            </button>
+          </div>
+          <div id="journey-story" aria-live="polite" aria-atomic="true">
+            <span hidden>I entered college with substantial academic credit earned during high school.</span>
+            <span>Two years of collegiate volleyball · A.S. Engineering Science — High Honors · A.S. Science, Minor in Physics — Highest Honors</span>
+            <span>I transferred to Embry-Riddle for aerospace engineering. My previous coursework also gave me room for a second bachelor’s degree within the same timeline.</span>
+            <span>In the Rocket Propulsion Track, I study propulsion and space systems, from measuring thrust to evaluating a lunar mission architecture.</span>
+            <span>In computational mathematics, I use differential equations, numerical methods and parallel computing to study engineering problems.</span>
+            <span>I expect to complete both bachelor’s degrees at Embry-Riddle in May 2027.</span>
+          </div>
+        </div>
+        <div class="about-part" id="two-degrees">
+          <h3>Why Two Degrees?</h3>
+          <p>I entered college with substantial academic credit and spent two years competing in collegiate volleyball while completing two associate degrees. When I transferred to Embry-Riddle to pursue aerospace engineering, I recognized an opportunity to build upon that foundation by earning a second bachelor's degree in computational mathematics within the same graduation timeline.</p>
+          <p>I've always been interested in understanding both how something works and the mathematics behind why it works. Pursuing both disciplines allows me to approach engineering problems from both a physical and mathematical perspective.</p>
+          <div class="degree-explorer">
+            <div class="degree-map">
+              <svg viewBox="0 0 512 324" aria-label="Explore projects by discipline" role="group">
+              <g role="button" tabindex="0" class="aero" aria-label="Aerospace Engineering projects" aria-pressed="false" aria-controls="degree-projects" data-region="aero">
+                <path class="lobe" d="M256 42 A150 150 0 1 0 256 282 A150 150 0 0 1 256 42Z"/>
+                <text class="large-label" x="109" y="158">Aerospace<tspan x="109" dy="23">Engineering</tspan></text>
+                <text class="small-label" x="109" y="173">AE</text>
+                <path class="region-check" d="M100 118l6 6 13-14" stroke-width="4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <g role="button" tabindex="0" class="both" aria-label="Interdisciplinary projects" aria-pressed="true" aria-controls="degree-projects" data-region="both">
+                <path class="lobe" d="M256 42 A150 150 0 0 0 256 282 A150 150 0 0 0 256 42Z"/>
+                <text class="large-label" x="256" y="169">Both</text>
+                <text class="small-label" x="256" y="173">Both</text>
+                <path class="region-check" d="M247 118l6 6 13-14" stroke-width="4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <g role="button" tabindex="0" class="math" aria-label="Computational Mathematics projects" aria-pressed="false" aria-controls="degree-projects" data-region="math">
+                <path class="lobe" d="M256 42 A150 150 0 1 1 256 282 A150 150 0 0 0 256 42Z"/>
+                <text class="large-label" x="403" y="158">Computational<tspan x="403" dy="23">Mathematics</tspan></text>
+                <text class="small-label" x="403" y="173">Math</text>
+                <path class="region-check" d="M394 118l6 6 13-14" stroke-width="4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              </svg>
+              <span>Select a circle or the overlap to explore projects.</span>
+            </div>
+            <div id="degree-projects" aria-live="polite" aria-atomic="true">
+              <div class="discipline both" data-area="both">
+                <h4>Interdisciplinary</h4>
+                <p>Computational modeling, engineering simulation, numerical analysis, parallel computing and data-driven engineering.</p>
+                <a href="structural-damage-detection.html">Data-Driven Structural Damage Detection</a>
+                <a href="magnetic-alignment.html">Magnetic Alignment Dynamics for Drone Payload Docking</a>
+              </div>
+              <div class="discipline aero" data-area="aero" hidden>
+                <h4>Aerospace Engineering</h4>
+                <p>Rocket propulsion, spacecraft systems, aerodynamics, mission design and environmental analysis.</p>
+                <a href="cislunar-transportation.html">Lunar Lyft</a>
+                <a href="ae413.html">Aircraft Analysis &amp; Redesign</a>
+                <a href="projects.html#experimental-aerodynamics">Experimental Aerodynamics &amp; Wind Tunnel Analysis</a>
+                <a href="projects.html#aquila-1">Aquila-1 CubeSat</a>
+              </div>
+              <div class="discipline math" data-area="math" hidden>
+                <h4>Computational Mathematics</h4>
+                <p>Numerical methods, differential equations, linear algebra, causal analysis and scientific computing.</p>
+                <a href="projects.html#numerical-odes">Numerical Methods for Ordinary Differential Equations</a>
+                <a href="aviation-causal-analysis.html">Causal Analysis of Aviation Accident Lethality</a>
+                <a href="#math-capstone">Computational Mathematics Capstone — Upcoming, Spring 2027</a>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-<!-- CONTACT -->
+    <!-- CONTACT -->
     <section id="contact" class="reveal">
       <div class="research-block">
         <h2>Contact</h2>
