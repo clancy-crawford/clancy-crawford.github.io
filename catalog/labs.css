@@ -1,0 +1,22 @@
+.bench {box-sizing:border-box;min-width:0;width:100%;margin:1.15rem 0 .4rem;border:1px solid var(--line-strong,#81516b);border-radius:16px;background:linear-gradient(120deg,#42203654,#20152972);color:#f9ecf2;text-align:left;overflow-wrap:anywhere}
+.bench summary {cursor:pointer;color:var(--link,#ffdb97);padding:14px 18px;font-weight:650;line-height:1.45}
+.bench summary small {margin-left:10px;font-weight:400;display:inline-block;font-size:.79rem;letter-spacing:.04em;color:#e2c9e9}
+.bench :is(input,select,button,summary):focus-visible {outline:2px solid #ffdf9f;outline-offset:3px}
+.bench-body {display:grid;grid-template-columns:minmax(185px,1fr) minmax(0,2fr);gap:1.2rem;padding:4px clamp(12px,2vw,22px) 18px;align-items:center}
+.bench .instruments {display:grid;gap:14px;min-width:0}
+.bench label {display:grid;gap:4px;font-size:.94rem;line-height:1.45;color:#f1d6ea}
+.bench input,.bench select {width:100%;min-width:0;max-width:100%;box-sizing:border-box;margin:0;accent-color:#ffb4cd;min-height:34px;cursor:pointer}
+.bench select,.bench button {padding:7px 10px;border-radius:10px;font:inherit;font-size:.95rem;background:#2b172e;color:#fff1db;border:1px solid #8a6179}
+.bench button {justify-self:start;color:#ffdc97;cursor:pointer;min-height:40px}
+.bench button:hover {border-color:currentColor}
+.bench label b {color:#ffde9c;font-weight:600}
+.bench .display {min-width:0}
+.bench .display svg {width:100%;display:block;max-width:570px;height:auto;margin:auto;background:#170f20;border-radius:12px;overflow:hidden;font:14px system-ui;color:#f4e1ee}
+.bench .display svg text {fill:currentColor;font-size:14px;font-family:system-ui,sans-serif}
+.bench .values {display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;padding-top:12px;line-height:1.4;color:#ddc6e3;font-variant-numeric:tabular-nums;font-size:.85rem}
+.bench .values strong {display:block;color:#ffdc97;font-size:1.08rem}
+.bench .reading {grid-column:1/-1;color:#e2d0de;font-size:.93rem;line-height:1.55}
+.bench.flowing .stream {animation:flow-run var(--speed,1.4s) linear infinite}
+@keyframes flow-run {to {stroke-dashoffset:-40}}
+@media(max-width:780px){.bench-body{grid-template-columns:minmax(0,1fr);gap:12px}.bench .instruments{gap:8px}.bench summary small{display:block;margin-left:1.2rem}}
+@media(prefers-reduced-motion:reduce){.bench.flowing .stream{animation:none}}
