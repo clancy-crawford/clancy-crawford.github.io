@@ -1,0 +1,11 @@
+.sky-sign {display:flex;justify-content:center;align-items:center;gap:12px;margin-block:3px 6px;color:#ffe4b6;flex-basis:100%;grid-column:1/-1}
+.sky-sign button {display:grid;place-items:center;background:none;color:inherit;border:0;padding:0;cursor:pointer;min-height:44px}
+.sky-sign button:focus-visible {outline:2px solid currentColor;outline-offset:2px;border-radius:8px}
+.sky-sign button svg {width:70px;fill:currentColor;stroke:none}
+.sky-sign button path {fill:none;stroke:currentColor;stroke-width:1;stroke-dasharray:95;opacity:0}
+.sky-sign span svg {width:36px;display:block}
+.chute {position:fixed;width:41px;color:#ffe4b2;pointer-events:none;z-index:40}
+.chute g {transform-origin:32px 44px}
+@media(prefers-reduced-motion:reduce){
+ .sky-sign button:is(:hover,:focus) path {opacity:1}
+}
