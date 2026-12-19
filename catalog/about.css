@@ -83,6 +83,12 @@
  .journey .way-copy span {font-size:.84rem}
 }
 @media(prefers-reduced-motion:reduce) {
- #about .personal-mark {cursor:default}
+
  #about,#about .pin,#about .lobe {transition:none;animation:none;transform:none}
+}
+
+#about .personal-mark {cursor:zoom-in}
+.shared-degrees {display:none}
+@media(max-width:768px){
+ .shared-degrees {display:block;font-size:.93rem;line-height:1.4;margin-top:.35rem;color:var(--text-muted)}
 }

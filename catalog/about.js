@@ -17,9 +17,6 @@
     effect.onfinish=effect.oncancel=()=>running.delete(effect);
   }
   const patch=about.querySelector('.personal-mark');
-  function patchMotion(){patch.disabled=reduce.matches}
-  patchMotion();
-  reduce.addEventListener('change',patchMotion);
   const [stroke,star]=patch.querySelectorAll('path');
   function shine(){
     if(stroke.getAnimations().length||star.getAnimations().length)return;
@@ -27,7 +24,7 @@
     play(star,[{opacity:0},{opacity:1},{opacity:0}],630,520);
   }
   patch.addEventListener('pointerenter',shine);
-  patch.addEventListener('click',shine);
+  patch.addEventListener('focus',shine);
   const route=about.querySelector('.journey');
   const places=[...route.querySelectorAll('.waypoint')];
   const pins=places.map(b=>b.querySelector('.pin'));
@@ -96,6 +93,9 @@
       story.children[j].hidden=i!==j;
     });
     story.style.setProperty('--stage',getComputedStyle(places[i]).color);
+    const region = ['aero','math','both'].find((key,j) =>
+      places[i].classList.contains(['aero','math','arrival'][j]));
+    if(region) selectRegion(choices.findIndex(el=>el.dataset.region===region));
     const pin=pins[i].querySelector('svg');
     if(pin.getAnimations().length)return;
     if(i===1)play(pin,[{transform:'translateY(0)'},{transform:'translateY(-7px) rotate(14deg)'},{transform:'translateY(0)'}],510);
@@ -104,9 +104,10 @@
   });
   const choices=[...map.querySelectorAll('[data-region]')];
   const panels=[...about.querySelectorAll('[data-area]')];
-  navigate(choices,i=>{
+  function selectRegion(i){
     choices.forEach((el,j)=>el.setAttribute('aria-pressed',i===j));
     const key=choices[i].dataset.region;
     panels.forEach(panel=>panel.hidden=key!==panel.dataset.area);
-  });
+  }
+  navigate(choices,selectRegion);
 })();

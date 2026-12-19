@@ -30,10 +30,13 @@
       return;
     }
     if (scrollY < Math.min(480,innerHeight*.72)) { top.hidden=true; return; }
-    // Keep the edge clear when a figure, document, or control is underneath.
-    const avoid = 'img,video,canvas,iframe,object,embed,a,button,select,input,summary,.original-deck,.media-browser,.pdf-paper,figure,[data-presentation-viewer]';
-    top.hidden = [14,32,49].some(x => [18,43,68].some(y =>
-      document.elementsFromPoint(innerWidth-x,innerHeight-y).some(e=>!top.contains(e) && e.closest(avoid))));
+    // Clear the progress ring as well as the rocket, including over readable text.
+    const avoid = 'img,video,canvas,iframe,object,embed,a,button,select,input,summary,p,h1,h2,h3,h4,li,td,th,figcaption,[role=button],#journey-story,.original-deck,.media-browser,.pdf-paper,figure,[data-presentation-viewer]';
+    const mobile = innerWidth <= 550;
+    const xs = mobile ? [11,35,59] : [17,45,73];
+    const ys = mobile ? [13,37,61] : [19,47,75];
+    top.hidden = xs.some(x => ys.some(y =>
+      document.elementsFromPoint(document.documentElement.clientWidth-x,document.documentElement.clientHeight-y).some(e=>!top.contains(e) && e.closest(avoid))));
   }
   function schedule() { if (!pending) {pending=true;requestAnimationFrame(place);} }
   addEventListener('scroll',schedule,{passive:true});
