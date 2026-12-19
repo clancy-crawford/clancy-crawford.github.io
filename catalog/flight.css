@@ -1,0 +1,38 @@
+.flight-top {
+ position:fixed; z-index:18; right:max(9px,env(safe-area-inset-right)); bottom:max(12px,env(safe-area-inset-bottom));
+ width:44px; height:58px; border-radius:50%; padding:0; cursor:pointer;
+ background:radial-gradient(ellipse,#190e21e6 28%,#190e2170 55%,transparent 72%); border:0;
+}
+.flight-top svg {width:38px;height:58px;overflow:visible}
+.flight-top .jet {opacity:0;transform-origin:20px 46px;transform:scaleY(.45)}
+.flight-top:is(:hover,:focus-visible,.blast) .jet {opacity:1;filter:drop-shadow(0 0 4px #ff9545)}
+.flight-top.blast .jet {transform:scaleY(1.6)}
+.flight-top:focus-visible,.flight-sketch button:focus-visible,.chaos button:focus-visible {outline:2px solid var(--link);outline-offset:2px}
+.flight-top[hidden],body:has(dialog[open],.reading-deck) .flight-top {display:none}
+.launch-strip .sky-detail {width:min(18vw,280px);left:6%;top:0;bottom:auto;height:100%;z-index:0}
+.sky-detail path {opacity:0;transition:opacity .6s}
+.sky-detail:hover path {opacity:.6}
+.meteor {position:absolute;left:0;top:0;width:65px;height:1px;pointer-events:none;opacity:0;background:linear-gradient(90deg,transparent,#fff9df);box-shadow:2px 0 4px #ffcf9155}
+@media(max-width:900px){.launch-strip .sky-detail,.meteor{display:none}}
+.capstone-card>.chaos {position:relative;isolation:isolate;background:radial-gradient(ellipse,#30132b,var(--bg-main) 74%);overflow:hidden}
+.chaos canvas {width:100%;height:calc(100% - 28px);position:absolute;top:0;left:0;touch-action:pan-y;cursor:grab}
+.chaos canvas:active {cursor:grabbing}
+.chaos .chaos-label {position:absolute;bottom:5px;color:var(--text-muted);font-size:.78rem;text-align:center;line-height:1.25}
+.chaos button {position:absolute;right:8px;top:7px;min-width:40px;height:36px;border:1px solid var(--line);border-radius:15px;background:var(--bg-main);color:var(--link);cursor:pointer}
+.chaos .term-stamp {position:absolute;top:10px;left:12px;pointer-events:none;font-size:.79rem;color:var(--soft-rose);font-weight:700}
+.orbit-error {text-align:center;padding:clamp(28px,6vh,80px) 12px}
+.orbit-error svg {width:min(550px,95%);display:block;margin:auto}
+.orbit-error h1 {font-size:clamp(1.9rem,5vw,3.4rem);margin:1rem auto}
+.orbit-error p {margin:0 auto 1.4rem}
+@media(prefers-reduced-motion:no-preference){
+ .flight-top:not(.blast) svg {animation:rocket-idle 3.8s ease-in-out infinite alternate}
+ .flight-top.blast svg {animation:lift .75s cubic-bezier(.58,.02,.83,.45) forwards}
+ .flight-top.blast::after {content:"";position:absolute;bottom:0;left:50%;width:3px;height:86px;border-radius:100%;background:linear-gradient(#ffe08a,transparent);animation:trail .75s both;transform-origin:bottom}
+ .orbit-error .drifter {transform-box:fill-box;transform-origin:center;animation:drift 12s ease-in-out infinite alternate}
+ .orbit-error:not(.in-view) .drifter {animation-play-state:paused}
+}
+@keyframes rocket-idle {to{transform:translateY(-4px)}}
+@keyframes lift {70%{opacity:1}to{transform:translateY(-100px);opacity:0}}
+@keyframes trail {0%{transform:scaleY(0)}65%{opacity:.8}100%{opacity:0;transform:scaleY(1)}}
+@keyframes drift {to{transform:translate(12px,-10px) rotate(22deg)}}
+@media(prefers-reduced-motion:reduce){.sky-detail path{transition:none}}
