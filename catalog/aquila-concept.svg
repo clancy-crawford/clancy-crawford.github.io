@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 336" role="img" aria-label="Conceptual CubeSat subsystem diagram, not to scale">
+ <defs>
+  <radialGradient id="bus"><stop stop-color="#86405a"/><stop offset="1" stop-color="#160e22"/></radialGradient>
+  <radialGradient id="glass" cx="35%" cy="28%"><stop stop-color="#ffe6ba"/><stop offset=".17" stop-color="#9e6b89"/><stop offset=".45" stop-color="#432850"/><stop offset="1" stop-color="#0e0a17"/></radialGradient>
+  <linearGradient id="foil" x2="1" y2=".4"><stop stop-color="#b0614f"/><stop offset=".28" stop-color="#ffe199"/><stop offset=".55" stop-color="#bd7f57"/><stop offset="1" stop-color="#ffd698"/></linearGradient>
+  <pattern id="cell" width="21" height="28" patternUnits="userSpaceOnUse">
+    <rect x="1" y="1" width="19" height="26" rx="3" fill="#41325f" stroke="#a487ab"/>
+    <path d="M7 1v26M14 1v26" stroke="#b893bc" opacity=".45"/>
+  </pattern>
+  <g id="wing" stroke="#ffd39a" stroke-width="2">
+    <rect width="168" height="84" fill="url(#cell)"/>
+    <path d="M84 0v84M0 42h-14M168 42h14" stroke-width="4"/>
+  </g>
+ </defs>
+ <rect width="560" height="336" fill="#100b18"/>
+ <g fill="none" stroke="#ffadd5" opacity=".19">
+  <ellipse cx="272" cy="163" rx="291" ry="105" transform="rotate(-17 272 163)" stroke-dasharray="3 7"/>
+  <circle cx="280" cy="168" r="150"/><circle cx="280" cy="168" r="157" stroke-dasharray="1 9"/>
+ </g>
+ <use href="#wing" transform="matrix(1 .32 -.76 .36 93 31)"/>
+ <use href="#wing" transform="matrix(1 .32 -.76 .36 363 201)"/>
+ <g stroke-linejoin="round">
+  <path d="M120 169l225-105 80 26-225 105z" fill="url(#foil)" stroke="#ffebc1" stroke-width="3"/>
+  <path d="M200 195l225-105v90L200 285z" stroke="#ffd587" stroke-width="3" fill="url(#bus)"/>
+  <g transform="matrix(1 -.4667 0 1 200 195)" stroke="#ffc789" fill="none">
+   <path d="M75 0v90M150 0v90M3 6h219M3 84h219" stroke-width="4"/>
+   <rect x="85" y="14" width="55" height="62" rx="4" fill="#332038"/>
+   <path d="M96 26h32v28H96zM93 64h39M95 69h20M166 25h42m-42 8h42m-42 8h42m-42 8h42m-42 8h42m-42 8h42"/>
+   <circle cx="37" cy="45" r="22"/><circle cx="37" cy="45" r="15"/>
+  </g>
+  <g stroke="#6a3d48" fill="none" stroke-width="2">
+   <path d="M195 134l80 26M270 99l80 26M135 169l210-98M200 188l209-98"/>
+   <path d="M231 133l36-17 36 11-36 17z" fill="#402442"/>
+  </g>
+  <path d="M120 169l80 26v90l-80-26z" fill="#482738" stroke="#ffdda1" stroke-width="4"/>
+  <g transform="matrix(1 .325 0 1 160 227)" stroke="#ffe3ac">
+   <circle r="32" fill="#201426"/><circle cx="-8" cy="4" r="30" fill="#8e5762"/>
+   <circle cx="-14" cy="7" r="29" fill="#211425" stroke-width="3"/>
+   <circle cx="-14" cy="7" r="22" fill="url(#glass)"/>
+   <path d="M-28-3q5-7 14-7" fill="none" stroke-width="2"/>
+  </g>
+  <g stroke="#ffe3ac" stroke-width="2" fill="#ffadd5">
+   <path d="M398 95L481 36M398 95l112 21"/><circle cx="481" cy="36" r="4"/><circle cx="510" cy="116" r="4"/>
+  </g>
+ </g>
+</svg>

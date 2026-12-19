@@ -7,7 +7,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="style.css">
   <script src="site.js" defer></script>
-<link rel="stylesheet" href="catalog/collection.css"><script defer src="catalog/media.js"></script><link rel="stylesheet" href="catalog/viewers.css"></head>
+<link rel="stylesheet" href="catalog/collection.css"><script defer src="catalog/media.js"></script><link rel="stylesheet" href="catalog/viewers.css">
+  <link rel="stylesheet" href="catalog/availability.css">
+</head>
 
 <body class="home-page">
 
@@ -22,6 +24,40 @@
       <a href="certifications.html">Certifications</a>
       <a href="awards.html">Accomplishments</a>
     </nav>
+    <aside class="launch-strip" aria-label="Employment availability">
+      <svg class="launch-limb" viewBox="0 0 360 96" aria-hidden="true">
+        <defs>
+          <radialGradient id="horizon" cx=".5" cy=".5" r=".5">
+            <stop offset=".73" stop-color="#130c1b"/><stop offset=".94" stop-color="#4e173c"/>
+            <stop offset=".989" stop-color="#ae416b"/><stop offset="1" stop-color="#ffd4b1"/>
+          </radialGradient>
+        </defs>
+        <circle cx="62" cy="305" r="271" fill="url(#horizon)"/>
+        <g stroke="#ffadd5" fill="none" opacity=".45">
+          <circle cx="62" cy="305" r="276"/><circle cx="62" cy="305" r="286" stroke-dasharray="1 6"/>
+          <path d="M-10 90 Q180 76 304 -14"/>
+        </g>
+        <path fill="#ffe08a" d="M174 28l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>
+      </svg>
+      <div class="launch-copy">
+        <strong>Open to Full-Time Engineering Opportunities</strong>
+        <span>Launching my engineering career in <time datetime="2027-05">May 2027</time> · Open to relocation nationwide</span>
+      </div>
+      <svg class="launch-orbit" viewBox="0 0 380 96" aria-hidden="true">
+        <path d="M5 120 Q128 20 398 16" stroke="#ffadd5" stroke-opacity=".55" fill="none"/>
+        <path class="launch-trail" d="M5 120 Q128 20 398 16" stroke="#ffe08a" stroke-dasharray="2 9" fill="none"/>
+        <path fill="#ffe08a" d="M87 17l1 5 5 1-5 1-1 5-1-5-5-1 5-1zM315 58l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/>
+        <g class="launch-craft">
+          <g transform="rotate(-17)" stroke="#ffe6b3" stroke-width="1.4" stroke-linejoin="round">
+            <path d="M-18 0H18M0 8v9M-5 17h10"/>
+            <path fill="#71355f" d="M-32-8h19V8h-19zM13-8h19V8H13z"/>
+            <path stroke-width=".7" d="M-26-8V8M-19-8V8M19-8V8M26-8V8M-32 0h19M13 0h19"/>
+            <rect x="-8" y="-10" width="16" height="21" rx="3" fill="#edaa69"/>
+            <path d="M-7-14q7 8 14 0L0-21z" fill="#fff1cf"/><circle r="4" fill="#2b0a28"/>
+          </g>
+        </g>
+      </svg>
+    </aside>
     <!-- HERO HEADER (Style A: portrait + QR) -->
     <div class="hero reveal">
       <div class="hero-text">

@@ -1,0 +1,44 @@
+.launch-strip {
+  position:relative; isolation:isolate; overflow:hidden;
+  display:grid; place-items:center; padding:15px 12px;
+  background: radial-gradient(ellipse at 72% 160%, #581e47, transparent 68%),
+    radial-gradient(circle, #ffadd580 .7px, transparent 1px) 0 0/117px 53px,
+    radial-gradient(circle, #fff8 .6px, transparent 1px) 9px 8px/71px 77px,
+    linear-gradient(110deg, #231025, #100a18 47%, var(--deep-plum));
+  border-block:1px solid var(--line);
+}
+.launch-copy { text-align:center; line-height:1.45; }
+.launch-copy strong { display:block; font-size:clamp(1.05rem,1.65vw,1.45rem); }
+.launch-copy strong::before {
+  content:""; display:inline-block; vertical-align:.13em; margin-right:.65em;
+  width:.5em; height:.5em; border-radius:50%; background:#8bdbaf;
+  box-shadow:0 0 0 4px #8bdbaf1c,0 0 14px #8bdbaf66;
+}
+.launch-copy span { display:block; font-size:clamp(.87rem,1.12vw,1rem); color:var(--text-muted); }
+.launch-copy time { white-space:nowrap; }
+.launch-strip svg { position:absolute; z-index:-1; width:min(26%,420px); }
+.launch-limb { left:0; bottom:0; }
+.launch-orbit { right:0; top:50%; transform:translateY(-50%); }
+.launch-craft { transform:translate(228px,33px); }
+@media (prefers-reduced-motion:no-preference) {
+  .launch-craft { animation:launch-pass 4.8s ease-out both; }
+  .launch-trail { animation:launch-trace 4.8s ease-out both; }
+}
+@keyframes launch-pass {
+  from { transform:translate(113px,62px); }
+  50% { transform:translate(167px,46px); }
+  to { transform:translate(228px,33px); }
+}
+@keyframes launch-trace { to { stroke-dashoffset:-132; } }
+@media(max-width:1040px) {
+  .launch-strip svg { width:21%; }
+  .launch-copy { max-width:59vw; }
+}
+@media(max-width:740px) {
+  .launch-strip { padding:14px 16px; justify-items:start; }
+  .launch-copy { text-align:left; max-width:none; }
+  .launch-copy strong { text-wrap:balance; font-size:1rem; max-width:calc(100% - 82px); line-height:1.25; margin-bottom:6px; }
+  .launch-strip .launch-orbit { width:205px; right:-38px; top:32px; clip-path:inset(0 0 0 40%); }
+  .launch-strip .launch-limb { display:none; }
+  .launch-copy span { text-wrap:balance; }
+}

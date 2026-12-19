@@ -10,6 +10,8 @@
   <script defer src="catalog/media.js"></script>
   <noscript><style>.find-projects, .reviewed-entry .review-toggle { display: none; }</style></noscript>
 <link rel="stylesheet" href="catalog/viewers.css"><meta name="description" content="Browse engineering projects by discipline, tools, course, and technical area."><link rel="stylesheet" href="catalog/collection.css"><script defer src="catalog/browse.js"></script>
+<link rel="stylesheet" href="catalog/mission.css">
+<script defer src="catalog/mission.js"></script>
 </head>
 
 <body class="projects-page">
@@ -161,7 +163,131 @@
 <p>We estimated heat entering the compartment through the door and from electrical equipment, then calculated the cooling airflow and inlet area needed to maintain 160°F at 15 psig. These are analytical design estimates.</p>
 <p class="review-links"><span>Thermodynamics report <small>PDF</small></span><a href="Projects/ES202_ES305_Project/ES305_FinalReport.pdf" target="_blank" rel="noopener" aria-label="View Thermodynamics report (PDF)">View</a><a download href="Projects/ES202_ES305_Project/ES305_FinalReport.pdf" aria-label="Download Thermodynamics report (PDF)">Download</a></p>
 </div>
-</article><article id="aviation-causal-analysis" data-record="{&quot;discipline&quot;: [&quot;Aerospace Engineering&quot;, &quot;Computational Mathematics&quot;, &quot;Interdisciplinary&quot;], &quot;area&quot;: [&quot;Causal inference&quot;, &quot;Regression analysis&quot;], &quot;tools&quot;: [&quot;Python&quot;], &quot;type&quot;: [&quot;Course project&quot;, &quot;Research&quot;], &quot;date&quot;: &quot;2026-04-24&quot;, &quot;courses&quot;: [&quot;MA 413&quot;, &quot;MA 505&quot;], &quot;topics&quot;: [&quot;FCI&quot;, &quot;causal discovery&quot;, &quot;regression&quot;, &quot;conditional independence&quot;], &quot;title&quot;: &quot;Causal Analysis of Aviation Accident Lethality&quot;, &quot;labOrder&quot;: 0, &quot;rank&quot;: 0}" class="project-block reviewed-entry"><div class="project-image-wrap media-browser"><a class="media-view" data-enlarge href="Projects/Best_Images/Lethal_Aviation_Accidents/causal_graph.png"><img src="Projects/Best_Images/Lethal_Aviation_Accidents/causal_graph.png" loading="lazy" alt="Causal graph"></a><a class="media-view" data-enlarge href="Projects/Best_Images/Lethal_Aviation_Accidents/classification_performance.png"><img src="Projects/Best_Images/Lethal_Aviation_Accidents/classification_performance.png" loading="lazy" alt="Classification performance"></a><a class="media-view" data-enlarge href="Projects/Best_Images/Lethal_Aviation_Accidents/ols_coefficients.png"><img src="Projects/Best_Images/Lethal_Aviation_Accidents/ols_coefficients.png" loading="lazy" alt="Regression coefficients"></a></div>
+</article>
+<article id="aquila-1" data-record="{&quot;discipline&quot;: [&quot;Aerospace Engineering&quot;], &quot;title&quot;: &quot;Aquila-1 CubeSat \u2014 Mission Environmental Analysis &amp; Test Planning&quot;, &quot;rank&quot;: 0, &quot;labOrder&quot;: 0, &quot;area&quot;: [&quot;Space Systems&quot;, &quot;Space Environment&quot;, &quot;Orbital mechanics&quot;, &quot;Risk analysis&quot;, &quot;Heat transfer&quot;], &quot;type&quot;: [&quot;Course project&quot;], &quot;date&quot;: &quot;2026-12-05&quot;, &quot;tools&quot;: [&quot;SPENVIS&quot;], &quot;courses&quot;: [&quot;AE 429&quot;], &quot;topics&quot;: [&quot;spacecraft systems&quot;, &quot;radiation environment&quot;, &quot;thermal control&quot;, &quot;orbital perturbations&quot;, &quot;environmental testing&quot;, &quot;LEO&quot;, &quot;satellite&quot;]}" class="project-block reviewed-entry">
+  <div class="project-image-wrap media-browser"><a class="media-view" href="catalog/aquila-concept.svg" data-enlarge><img src="catalog/aquila-concept.svg" loading="lazy" alt="Aquila-1 · Conceptual subsystem illustration, not to scale"></a><a class="media-view" href="catalog/aquila-dose.png" data-enlarge><img src="catalog/aquila-dose.png" loading="lazy" alt="Fig. 3.5 · Three-year dose in silicon vs. aluminum shielding · Collaborative AE 429 report"></a><a class="media-view" href="catalog/aquila-thermal.png" data-enlarge><img src="catalog/aquila-thermal.png" loading="lazy" alt="Fig. 3.2 · Bus temperature over ten orbits · Collaborative AE 429 report"></a></div>
+  <div class="project-content">
+    <h3 class="project-title">Aquila-1 CubeSat — Mission Environmental Analysis &amp; Test Planning</h3>
+    <p class="project-desc">How could a 3U CubeSat monitor land-use changes for three years in low Earth orbit? A three-person team assessed environmental risks to multispectral imaging and proposed a qualification plan for the conceptual spacecraft.</p>
+    <p class="project-meta">AE 429 · Space Environmental Applications · December 2026 · Collaborative academic project</p>
+    <button type="button" class="btn primary review-toggle" aria-expanded="false" aria-controls="more-aquila-1">Explore My Work →</button>
+  </div>
+  <div class="review-content" id="more-aquila-1">
+    <div class="aq-tiles">
+      <div><strong>3U</strong>CubeSat configuration</div>
+      <div><strong>500 km</strong>Orbital altitude</div>
+      <div><strong>97.4°</strong>Orbital inclination</div>
+      <div><strong>3 years</strong>Mission lifetime</div>
+    </div>
+    <p class="chart-note">Preliminary analysis, figures and predictions from the collaborative AE 429 report. No hardware tests or independent validation are claimed.</p>
+    <div class="aq-panel">
+      <h4>Mission &amp; Architecture</h4>
+      <p>A Sun-synchronous orbit keeps lighting consistent between observations. The camera needs stable pointing and temperature control to distinguish land-use changes from shifts in illumination or focus.</p>
+      <div class="aq-pair aq-systems">
+        <figure>
+          <div class="aq-craft" role="group" aria-label="Spacecraft subsystem hotspots"></div>
+          <figcaption>Conceptual illustration · Positions and proportions are illustrative. Select a numbered subsystem to explore its mission role.</figcaption>
+        </figure>
+        <div>
+          <div class="aq-keys" role="group" aria-label="Subsystem names"></div>
+          <div class="aq-reading" aria-live="polite"></div>
+          <dl class="aq-spec">
+        <div><dt>Spacecraft mass</dt><dd>≈ 6 kg</dd></div>
+        <div><dt>Orbital period</dt><dd>94.6 min</dd></div>
+        <div><dt>Ground-sample distance</dt><dd>≤ 10 m</dd></div>
+        <div><dt>Pointing error</dt><dd>≤ 1°</dd></div>
+        <div><dt>Science downlink</dt><dd>≥ 200 MB/day</dd></div>
+      </dl>
+          <noscript>The imager relies on stable pointing, thermal control and electrical power. The onboard computer routes stored images to the radio for downlink.</noscript>
+        </div>
+      </div>
+    </div>
+    <div class="aq-panel">
+      <h4>Radiation</h4>
+      <div class="aq-pair">
+        <div>
+          <p>The team’s SPENVIS analysis considered trapped electrons and protons, solar particle events and secondary radiation. Accumulated dose can degrade electronics. Shielding and radiation-tolerant parts reduce that risk.</p>
+          <div id="aq-control"></div>
+          <p>The proposed <strong>3 mm</strong> aluminum equivalent was the thinnest option evaluated below the assumed 5 krad(Si) limit. The report predicts 4.011 krad(Si), an 81.16% reduction from 1 mm.</p>
+          <a href="catalog/aquila-dose.png" id="aq-source">View original Figure 3.5 · Collaborative report, p. 19 ↗</a>
+        </div>
+        <figure id="aq-plot" hidden>
+          <figcaption>Predicted three-year dose · krad(Si), logarithmic scale</figcaption>
+          <svg viewBox="0 0 360 218" role="img" aria-label="Total dose decreases from 53.969 to 0.293 krad(Si) across ten reported shielding options."></svg>
+          <figcaption>Table 3.6 · Reported predictions only. Select a thickness to inspect the data. No live SPENVIS simulation.</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="aq-panel">
+      <h4>Thermal</h4>
+      <div class="aq-pair aq-light" hidden>
+        <figure>
+          <svg viewBox="0 0 400 220" role="img" aria-label="Conceptual orbital phase diagram. Sunlight enters from the left. The shaded sector marks eclipse.">
+            <defs>
+              <radialGradient id="aq-sun"><stop stop-color="#fff9cf"/><stop offset=".6" stop-color="#ffe08a"/><stop offset="1" stop-color="#ffadd500"/></radialGradient>
+              <linearGradient id="aq-earth"><stop stop-color="#ffc68e"/><stop offset=".13" stop-color="#bf5272"/><stop offset=".5" stop-color="#62294d"/><stop offset=".53" stop-color="#341936"/><stop offset="1" stop-color="#1a1029"/></linearGradient>
+            </defs>
+            <circle cx="8" cy="110" r="58" fill="url(#aq-sun)"/>
+            <path d="M51 110h103M43 90h111M43 130h111M130 105l8 5-8 5" fill="none" stroke="#ffe08a" opacity=".62"/>
+            <text x="20" y="43">Sunlight</text>
+            <circle cx="220" cy="110" r="89" fill="none" stroke="#ffe08a" stroke-width="3"/>
+            <path id="aq-shadow" fill="#ae86da30" stroke="#c192be" stroke-dasharray="3 3"/>
+            <circle cx="220" cy="110" r="41" fill="url(#aq-earth)"/>
+            <text x="220" y="115" text-anchor="middle">Earth</text><text x="332" y="115">Eclipse</text>
+            <g id="aq-orbiter" stroke="#ffefce" stroke-width="1.5">
+              <path d="M-16-5h10V5h-10zM6-5h10V5H6z" fill="#6e3f72"/><rect x="-5" y="-8" width="10" height="16" rx="2" fill="#ffe08a"/>
+            </g>
+          </svg>
+          <figcaption>Conceptual phase diagram, not to scale. Eclipse fractions come from Table 3.2. The slider illustrates heating inputs, not a temperature simulation.</figcaption>
+        </figure>
+        <div>
+          <div class="step-controls"><label>Thermal case <select id="aq-case"><option value="0.347">Hot · β = 35°</option><option value="0.381">Cold · β = 0°</option></select></label></div>
+          <label for="aq-phase">Position in one orbit</label>
+          <input type="range" id="aq-phase" min="0" max="100" step="1" value="20">
+          <output for="aq-phase aq-case" id="aq-inputs"></output>
+          <div class="choice-controls">
+            <button type="button" class="research-work-button" data-phase="0">Sunlit side</button>
+            <button type="button" class="research-work-button" data-phase="50">In eclipse</button>
+          </div>
+        </div>
+      </div>
+      <div class="aq-pair">
+        <div>
+          <p>Direct sunlight, reflected sunlight (Earth albedo) and Earth’s infrared radiation heat the bus. The report estimates approximately <strong>16,700 sunlight–eclipse cycles</strong> in three years.</p>
+          <p>In the cold case, passive control alone left the modeled bus below the battery’s operating range. The team proposed multilayer insulation to limit heat loss and thermostatically controlled heaters to protect the battery and maintain optical focus.</p>
+        </div>
+        <figure><a href="catalog/aquila-thermal.png" data-enlarge><img loading="lazy" src="catalog/aquila-thermal.png" alt="Four modeled bus temperature histories over ten orbits without heater input"></a>
+          <figcaption>Figure 3.2 · Transient bus temperatures without heaters. Collaborative AE 429 report, p. 10.</figcaption></figure>
+      </div>
+    </div>
+    <div class="aq-panel">
+      <h4>Orbital Environment</h4>
+      <dl class="aq-orbit">
+        <div><dt>Atmospheric drag</dt><dd>Residual gas slows the spacecraft and lowers its orbit. Tracking altitude helps assess the three-year lifetime.</dd></div>
+        <div><dt>Atomic oxygen</dt><dd>Exposed surfaces can erode, changing their thermal properties. Protective coatings need screening.</dd></div>
+        <div><dt>J₂ perturbation</dt><dd>Earth’s oblateness rotates the orbital plane. At the planned inclination, this precession helps maintain consistent local imaging times.</dd></div>
+        <div><dt>Solar activity</dt><dd>Greater solar activity expands the upper atmosphere, increasing density at 500 km and accelerating orbital decay.</dd></div>
+      </dl>
+      <p>Atmospheric glow can also add unwanted background light to multispectral images.</p>
+    </div>
+    <div class="aq-panel">
+      <h4>Test Planning</h4>
+      <p>Proposed verification sequence · Table 4.2. Expand a stage for its acceptance criteria. The gold diamond marks an analysis step. The report describes a plan, not completed tests.</p>
+      <div class="aq-steps">
+        <details><summary>1 · Screen materials and parts</summary>Expose coatings to atomic oxygen and UV and test parts for total ionizing dose. Only compliant materials and parts would proceed to installation.</details>
+        <details><summary>2 · Record the baseline</summary>Inspect the spacecraft, measure mass properties and check all functions. Record image focus and thermistor readings for comparison.</details>
+        <details><summary>3 · Check vibration response</summary>Run sine sweeps before and after random vibration on each axis. Look for unchanged resonances and no structural or functional damage.</details>
+        <details><summary>4 · Check thermal balance</summary>Compare vacuum temperatures and heater power with predictions, measure focus shift and verify thermostat operation.</details>
+        <details><summary>5 · Revise thermal model (analysis)</summary>Analysis only. Use the balance measurements to update predicted temperatures and set test levels for stages 6 and 7.</details>
+        <details><summary>6 · Cycle temperature</summary>At ambient pressure, check for cracking, delamination or loose insulation. Functional performance should remain unchanged.</details>
+        <details><summary>7 · Verify thermal vacuum</summary>Check operation at both temperature plateaus. The battery should stay at 0–25 °C and the optics at 21 ± 1 °C with the image in focus.</details>
+        <details><summary>8 · Compare with baseline</summary>Repeat the functional checks, inspection and mass measurements. Compare with stage 2 for any changes.</details>
+      </div>
+      <p class="chart-note">The plan calls for functional checks before and after each test. A failed criterion would stop the sequence for correction and retesting.</p>
+    </div>
+  </div>
+</article>
+<article id="aviation-causal-analysis" data-record="{&quot;discipline&quot;: [&quot;Aerospace Engineering&quot;, &quot;Computational Mathematics&quot;, &quot;Interdisciplinary&quot;], &quot;area&quot;: [&quot;Causal inference&quot;, &quot;Regression analysis&quot;], &quot;tools&quot;: [&quot;Python&quot;], &quot;type&quot;: [&quot;Course project&quot;, &quot;Research&quot;], &quot;date&quot;: &quot;2026-04-24&quot;, &quot;courses&quot;: [&quot;MA 413&quot;, &quot;MA 505&quot;], &quot;topics&quot;: [&quot;FCI&quot;, &quot;causal discovery&quot;, &quot;regression&quot;, &quot;conditional independence&quot;], &quot;title&quot;: &quot;Causal Analysis of Aviation Accident Lethality&quot;, &quot;labOrder&quot;: 0, &quot;rank&quot;: 0}" class="project-block reviewed-entry"><div class="project-image-wrap media-browser"><a class="media-view" data-enlarge href="Projects/Best_Images/Lethal_Aviation_Accidents/causal_graph.png"><img src="Projects/Best_Images/Lethal_Aviation_Accidents/causal_graph.png" loading="lazy" alt="Causal graph"></a><a class="media-view" data-enlarge href="Projects/Best_Images/Lethal_Aviation_Accidents/classification_performance.png"><img src="Projects/Best_Images/Lethal_Aviation_Accidents/classification_performance.png" loading="lazy" alt="Classification performance"></a><a class="media-view" data-enlarge href="Projects/Best_Images/Lethal_Aviation_Accidents/ols_coefficients.png"><img src="Projects/Best_Images/Lethal_Aviation_Accidents/ols_coefficients.png" loading="lazy" alt="Regression coefficients"></a></div>
  <div class="project-content"><h3 class="project-title">Causal Analysis of Aviation Accident Lethality</h3>
  <p class="project-desc">Our six-person team studied 5,268 fatal aviation accidents. I wrote the abstract, helped prepare the report and presentation, and presented the data source and proposed approach.</p><p class="project-meta">MA 413/505 · Spring 2026 · Six-person team · Python</p>
  <a class="btn primary" href="aviation-causal-analysis.html">Explore My Work →</a></div></article><article id="magnetic-alignment" data-record="{&quot;discipline&quot;: [&quot;Aerospace Engineering&quot;, &quot;Computational Mathematics&quot;, &quot;Interdisciplinary&quot;], &quot;area&quot;: [&quot;Numerical methods&quot;, &quot;Rotational dynamics&quot;, &quot;Applied dynamics&quot;], &quot;tools&quot;: [&quot;MATLAB&quot;], &quot;type&quot;: [&quot;Course project&quot;, &quot;Research&quot;], &quot;date&quot;: &quot;2026-04-09&quot;, &quot;courses&quot;: [&quot;MA 442&quot;], &quot;topics&quot;: [&quot;Euler method&quot;, &quot;ordinary differential equations&quot;, &quot;ODE&quot;, &quot;pitch&quot;, &quot;yaw&quot;, &quot;damping&quot;, &quot;torque&quot;, &quot;MATLAB simulation&quot;, &quot;independent axes&quot;], &quot;title&quot;: &quot;Magnetic Alignment Dynamics for Drone Payload Docking&quot;, &quot;labOrder&quot;: 0, &quot;rank&quot;: 0}" class="project-block reviewed-entry"><div class="project-image-wrap media-browser"><a class="media-view" data-enlarge href="Projects/Best_Images/Modeling_Magnetic_Alignment_Dynamics_in_Drone_Docking/chat_3D_render_magnetic_docking.png"><img src="Projects/Best_Images/Modeling_Magnetic_Alignment_Dynamics_in_Drone_Docking/chat_3D_render_magnetic_docking.png" loading="lazy" alt="AI-generated concept illustration."></a><a class="media-view" data-enlarge href="Projects/Best_Images/Modeling_Magnetic_Alignment_Dynamics_in_Drone_Docking/Angular_Alignment.png"><img src="Projects/Best_Images/Modeling_Magnetic_Alignment_Dynamics_in_Drone_Docking/Angular_Alignment.png" loading="lazy" alt="Baseline angular alignment simulation"></a><a class="media-view" data-enlarge href="Projects/Best_Images/Modeling_Magnetic_Alignment_Dynamics_in_Drone_Docking/theta_axis_response_plot.png"><img src="Projects/Best_Images/Modeling_Magnetic_Alignment_Dynamics_in_Drone_Docking/theta_axis_response_plot.png" loading="lazy" alt="Simulated pitch response comparison"></a></div>
@@ -273,7 +399,23 @@ Below 30 min      15   25</pre></div></div>
 <p class="review-links"><span>Full report <small>PDF</small></span><a href="Projects/Travel_Magnetic_Makeup_Brush_Stand/Full%20Report.pdf" target="_blank" rel="noopener" aria-label="View Full report (PDF)">View</a><a download href="Projects/Travel_Magnetic_Makeup_Brush_Stand/Full%20Report.pdf" aria-label="Download Full report (PDF)">Download</a></p>
 <details class="document-section" data-presentation="stand" data-total="12"><summary>Presentation <small>12 slides · PDF</small></summary><div class="deck-content"><div class="slide-files"><a href="Projects/Travel_Magnetic_Makeup_Brush_Stand/Presentation.pdf" target="_blank" rel="noopener">View PDF</a> <a href="Projects/Travel_Magnetic_Makeup_Brush_Stand/Presentation.pdf" download>Download PDF</a></div></div></details>
 </div>
-</article><article id="fuel-grinder" data-record="{&quot;discipline&quot;: [&quot;Aerospace Engineering&quot;], &quot;area&quot;: [&quot;Propulsion&quot;, &quot;Mechanical design&quot;], &quot;tools&quot;: [&quot;SOLIDWORKS&quot;], &quot;type&quot;: [&quot;Student team&quot;], &quot;date&quot;: &quot;2024-09&quot;, &quot;courses&quot;: [], &quot;topics&quot;: [&quot;ERFSEDS&quot;, &quot;student rocketry&quot;, &quot;CAD&quot;], &quot;title&quot;: &quot;Fuel Grinder \u2014 Rocket Prometheus&quot;, &quot;labOrder&quot;: 0, &quot;rank&quot;: 0}" class="project-block reviewed-entry">
+</article>
+<article id="rc-aircraft" data-record="{&quot;discipline&quot;: [&quot;Aerospace Engineering&quot;], &quot;title&quot;: &quot;RC Aircraft Fabrication \u2014 Design, Build, Fly&quot;, &quot;rank&quot;: 0, &quot;labOrder&quot;: 0, &quot;area&quot;: [&quot;Design &amp; Fabrication&quot;], &quot;type&quot;: [&quot;Student team&quot;], &quot;date&quot;: &quot;2024-09&quot;, &quot;tools&quot;: [], &quot;courses&quot;: [], &quot;topics&quot;: [&quot;DBF&quot;, &quot;RC aircraft fabrication&quot;, &quot;aircraft construction&quot;, &quot;collaborative engineering&quot;]}" class="project-block reviewed-entry">
+  <div class="project-image-wrap media-browser">
+    <a class="media-view" href="catalog/dbf.webp" data-enlarge><img src="catalog/dbf.webp" alt="Design, Build, Fly team aircraft · Rooster" loading="lazy"></a>
+  </div>
+  <div class="project-content">
+    <h3 class="project-title">RC Aircraft Fabrication — Design, Build, Fly</h3>
+    <p class="project-desc">I trained in RC aircraft design, fabrication and flight fundamentals through Embry-Riddle’s Design, Build, Fly student organization.</p>
+    <p class="project-meta">Fall 2024 · Student Organization · Design &amp; Fabrication</p>
+    <button type="button" class="btn primary review-toggle" aria-expanded="false" aria-controls="more-rc-aircraft">Explore My Work →</button>
+  </div>
+  <div class="review-content" id="more-rc-aircraft">
+    <h4>Hands-on fabrication</h4>
+    <p>I applied the aircraft construction techniques from training to manufacture candidate components. The team could then evaluate those parts for possible integration into its competition aircraft.</p>
+  </div>
+</article>
+<article id="fuel-grinder" data-record="{&quot;discipline&quot;: [&quot;Aerospace Engineering&quot;], &quot;area&quot;: [&quot;Propulsion&quot;, &quot;Mechanical design&quot;], &quot;tools&quot;: [&quot;SOLIDWORKS&quot;], &quot;type&quot;: [&quot;Student team&quot;], &quot;date&quot;: &quot;2024-09&quot;, &quot;courses&quot;: [], &quot;topics&quot;: [&quot;ERFSEDS&quot;, &quot;student rocketry&quot;, &quot;CAD&quot;], &quot;title&quot;: &quot;Fuel Grinder \u2014 Rocket Prometheus&quot;, &quot;labOrder&quot;: 0, &quot;rank&quot;: 0}" class="project-block reviewed-entry">
   <div class="project-image-wrap media-browser">
     <a class="media-view" href="Projects/Best_Images/Fuel_Grinder/Assem1.jpg" data-enlarge><img src="Projects/Best_Images/Fuel_Grinder/Assem1.jpg" alt="Rocket Prometheus assembly concept" loading="lazy"></a>
     <a class="media-view" href="Projects/Best_Images/Fuel_Grinder/Part1.jpg" data-enlarge><img src="Projects/Best_Images/Fuel_Grinder/Part1.jpg" alt="Component model · Part 1" loading="lazy"></a>
