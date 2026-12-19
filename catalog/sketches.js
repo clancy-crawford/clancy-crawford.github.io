@@ -34,23 +34,46 @@
       return `<path class="flow" stroke-dasharray="9 5" d="M5 ${outer} C60 ${y} 60 ${29+d*27} 93 ${29+d*(tunnel?11+n:15+n*4)} S145 ${y} 181 ${outer}"/>`;
     }).join('')).join('');
   }
+  // One illustration per title. Dedicated pages reuse the same drawing as a divider.
+  const placements = {
+    'cislunar-transportation': ['cislunar-transportation','architecture'],
+    'structural-damage-detection': ['structural-damage-detection','methodology'],
+    'ae413': ['ae413','stability'],
+    'magnetic-alignment': ['magnetic-alignment','model']
+  };
+  const page = location.pathname.split('/').pop().replace(/\.html$/, '');
+  const placement = placements[page];
   let stopCurrent;
-  for(const [id,[label,art,route,mobile]] of Object.entries(draw)){
-    const card=document.getElementById(id);
-    if(!card?.matches('[data-record]')) continue;
-    const panel=card.querySelector('.review-content');
-    const key=document.createElement('button');
+  for (const [id,[label,art,route,mobile]] of Object.entries(draw)) {
+    const card = document.querySelector('article[data-record]#'+id);
+    const section = page==='structural-damage-detection' && id==='numerical-odes'
+      ? document.getElementById('documentation')
+      : placement?.[0] === id ? document.getElementById(placement[1]) : null;
+    if (!card && !section) continue;
+    const transfer = section && id==='cislunar-transportation';
+    const key = document.createElement('button');
     key.className='flight-sketch';
     key.type='button';
-    key.setAttribute('aria-label',label+' Â· Play conceptual illustration');
-    key.title=label+' Â· Conceptual illustration';
-    key.innerHTML=svg(art+(route?`<path class="track" d="${route}" stroke-dasharray="2 4" opacity=".65"/><g class="traveller">${mobile}</g>`:''))+'<span>Concept sketch</span>';
-    if(panel) panel.querySelector('.review-close').before(key);
-    else {
-      const link=card.querySelector('.btn.primary');
-      const row=document.createElement('div');
-      row.className='sketch-row';
-      link.before(row);row.append(link,key);
+    key.title=label+' · Conceptual illustration';
+    key.innerHTML=svg(art+(route?`<path class="track" d="${route}" stroke-dasharray="2 4" opacity=".65"/><g class="traveller">${mobile}</g>`:''));
+    if (transfer) {
+      key.innerHTML=svg('<circle cx="24" cy="41" r="18" fill="#803455"/><path d="M12 34l8 5 7-3 5 8-6 10"/><circle cx="551" cy="20" r="13" fill="#796075"/><path d="M546 14l5 4m1 6h3"/><path class="track" d="M45 39 Q245 -9 533 21" stroke-dasharray="2 5"/><g class="traveller" stroke="#ffe08a">'+mobile+'</g>', '0 0 576 64');
+    }
+    if (['numerical-odes','structural-damage-detection','avionics-box'].includes(id)) {
+      const note=document.createElement('span');
+      note.textContent='Illustrative';
+      key.append(note);
+    }
+    const row=document.createElement('div');
+    if (card) {
+      const title=card.querySelector('h3');
+      row.className='flight-heading';
+      title.before(row);
+      row.append(title,key);
+    } else {
+      row.className=transfer?'flight-divider transfer':'flight-divider';
+      section.before(row);
+      row.append(key);
     }
     const part=s=>key.querySelector(s);
     const track=part('.track');
@@ -59,7 +82,7 @@
       if(track){
         const p=track.getPointAtLength(t*length);
         const q=track.getPointAtLength(Math.min(length,t*length+.3));
-        const angle=t===1?0:Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI;
+        const angle=Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI;
         part('.traveller').setAttribute('transform',`translate(${p.x} ${p.y}) rotate(${angle})`);
       }
       if(id==='structural-damage-detection'){
@@ -82,16 +105,24 @@
       key.querySelectorAll('.gear').forEach((g,i)=>g.setAttribute('transform','rotate('+(i?9-t*504:t*360)+')'));
       key.querySelectorAll('.mag').forEach((g,i)=>g.setAttribute('transform','rotate('+((i?-1:1)*35*Math.exp(-5*t)*Math.cos(10*t))+')'));
     }
-    let frame;
-    function stop(){cancelAnimationFrame(frame);frame=0;}
+    const rest = route ? .12 : .18;
+    let frame, visible = false;
+    function stop(){
+      cancelAnimationFrame(frame);
+      frame=0;
+      paint(rest);
+    }
     function play(){
-      if(reduced.matches||document.hidden)return;
-      stopCurrent?.();stopCurrent=stop;
+      if(reduced.matches || document.hidden || !visible) return;
+      stopCurrent?.();
+      stopCurrent=stop;
       const start=performance.now();
       function animate(now){
-        const t=Math.min(1,Math.max(0,(now-start)/3400));
-        paint(t);
+        const t=Math.min(1,Math.max(0,(now-start)/2700));
+        const eased=t*t*(3-2*t);
+        paint(route ? .015+.97*eased : eased);
         if(t<1)frame=requestAnimationFrame(animate);
+        else frame=0;
       }
       frame=requestAnimationFrame(animate);
     }
@@ -100,15 +131,25 @@
       key.setAttribute('aria-label',label+(reduced.matches?' · Conceptual illustration':' · Play conceptual illustration'));
     }
     accessibility();
-    paint(.18);
+    paint(rest);
     key.onclick=play;
-    key.onpointerenter=e=>{if(e.pointerType==='mouse')play()};
-    key.onfocus=()=>{if(key.matches(':focus-visible'))play()};
+    if (card) {
+      card.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse')play()});
+      card.addEventListener('focusin',event=>{if(event.target.matches(':focus-visible'))play()});
+      const toggle=card.querySelector('.review-toggle');
+      if(toggle) new MutationObserver(()=>{
+        if(toggle.getAttribute('aria-expanded')==='true')play();
+        else stop();
+      }).observe(toggle,{attributes:true,attributeFilter:['aria-expanded']});
+    }
+    let seen=false;
     new IntersectionObserver(([entry])=>{
-      if(!entry.isIntersecting)stop();
-      else if(panel)play();
-    }).observe(key);
-    reduced.addEventListener('change',()=>{stop();accessibility();paint(.18)});
+      visible=entry.isIntersecting;
+      if(!visible)stop();
+      else if(!seen && (section || card.querySelector('.review-toggle[aria-expanded="true"]')))play();
+      seen = seen || visible;
+    },{threshold:.25}).observe(key);
+    reduced.addEventListener('change',()=>{stop();accessibility()});
     document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
   }
 })();

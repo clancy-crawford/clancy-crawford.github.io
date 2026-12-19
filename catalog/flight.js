@@ -25,11 +25,14 @@
   let pending = false;
   function place() {
     pending = false;
-    if (top.classList.contains('blast')) return;
+    if (top.classList.contains('blast')) {
+      if (scrollY < 2) finishLaunch();
+      return;
+    }
     if (scrollY < Math.min(480,innerHeight*.72)) { top.hidden=true; return; }
     // Keep the edge clear when a figure, document, or control is underneath.
     const avoid = 'img,video,canvas,iframe,object,embed,a,button,select,input,summary,.original-deck,.media-browser,.pdf-paper,figure,[data-presentation-viewer]';
-    top.hidden = [14,45].some(x => [22,48,68].some(y =>
+    top.hidden = [14,32,49].some(x => [18,43,68].some(y =>
       document.elementsFromPoint(innerWidth-x,innerHeight-y).some(e=>!top.contains(e) && e.closest(avoid))));
   }
   function schedule() { if (!pending) {pending=true;requestAnimationFrame(place);} }
@@ -37,13 +40,24 @@
   addEventListener('resize',schedule);
   addEventListener('load',schedule);
   document.addEventListener('click',schedule);
+  document.addEventListener('toggle',schedule,true);
+  addEventListener('focusin',schedule);
   place();
+  let launchTimeout;
+  function finishLaunch() {
+    clearTimeout(launchTimeout);
+    top.classList.remove('blast');
+    place();
+  }
   top.onclick = () => {
-    if (top.classList.contains('blast')) return;
+    if (top.classList.contains('blast')) {
+      if (scrollY < 2) finishLaunch();
+      return;
+    }
     document.getElementById('top')?.focus({preventScroll:true});
     if (!reduced.matches) top.classList.add('blast');
     scrollTo({top:0,behavior:reduced.matches?'instant':'smooth'});
-    setTimeout(()=>{top.classList.remove('blast');place();},reduced.matches?0:750);
+    launchTimeout=setTimeout(finishLaunch,reduced.matches?0:900);
   };
 
   const sky = document.querySelector('.launch-strip');
@@ -79,24 +93,31 @@
   const add=(p,k,h)=>p.map((v,i)=>v+h*k[i]);
   let state=[1,1,1];
   const points=[];
-  for(let n=0;n<6500;n++) {
+  function integrate() {
     const a=f(state),b=f(add(state,a,.005)),c=f(add(state,b,.005)),d=f(add(state,c,.01));
     state=state.map((v,i)=>v+(a[i]+2*b[i]+2*c[i]+d[i])/600);
-    if(n>=500) points.push(state);
+    return state;
+  }
+  for(let n=0;n<500;n++)integrate();
+  for(let n=0;n<2201;n++)points.push(integrate());
+  let cursor=0;
+  function advance(){
+    points[cursor]=integrate();
+    cursor=(cursor+1)%points.length;
   }
   const ctx=canvas.getContext('2d');
-  let yaw=.12, frame, active=false, paused=false, head=2200, previous=0;
+  let yaw=.12, frame, active=false, paused=false, fraction=0, previous=0;
   const toggle=canvas.parentNode.querySelector('button');
   function draw(){
     const w=canvas.width,h=canvas.height,scale=Math.min(w/60,h/51);
     ctx.clearRect(0,0,w,h);
     const cos=Math.cos(yaw),sin=Math.sin(yaw);
-    const end=Math.floor(head);
+
     for(let i=0;i<2200;i+=10){
       ctx.beginPath();
       let depth;
       for(let j=0;j<=10;j++){
-        const [x,y,z]=points[end-2200+i+j];
+        const [x,y,z]=points[(cursor+i+j)%points.length];
         depth=y*cos-x*sin;
         ctx.lineTo(w/2+(x*cos+y*sin)*scale,h/2+(26-z+.09*depth)*scale);
       }
@@ -107,10 +128,11 @@
     }
   }
   function trace(t){
-    if(previous) head=Math.min(points.length-1,head+Math.min(50,t-previous)*.16);
-    previous=t;draw();
-    if(head<points.length-1) frame=requestAnimationFrame(trace);
-    else {paused=true;sync();}
+    if(previous) fraction+=Math.min(70,t-previous)*.16;
+    previous=t;
+    while(fraction>=1){advance();fraction--;}
+    draw();
+    frame=requestAnimationFrame(trace);
   }
   function sync(){
     cancelAnimationFrame(frame);previous=0;
@@ -119,7 +141,7 @@
     toggle.setAttribute('aria-label',paused?'Play Lorenz trajectory':'Pause Lorenz trajectory');
     if(active&&!paused) frame=requestAnimationFrame(trace);
   }
-  toggle.onclick=()=>{if(head>=points.length-1) head=2200;paused=!paused;sync();};
+  toggle.onclick=()=>{paused=!paused;sync();};
   observe(canvas,on=>{active=on;sync()});
   new ResizeObserver(()=>{
     const ratio=Math.min(devicePixelRatio,2);

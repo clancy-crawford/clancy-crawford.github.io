@@ -24,16 +24,41 @@
   });
   visible.observe(band);
 
+  // Keep the small accents in heading whitespace, outside figures and navigation.
+  const motifs={
+    'Research':'<ellipse cx="60" cy="24" rx="52" ry="15" stroke-dasharray="2 5"/><circle cx="60" cy="24" r="10" fill="#653052"/><g class="spark" transform="translate(97 14)"><path d="M-11-4h7v8h-7zM4-4h7v8H4z"/><rect x="-2" y="-6" width="4" height="12" fill="#ffe08a"/></g>',
+    'Experience':'<path d="M3 39Q9 13 30 27C50 41 41 7 27 19S55 42 87 16" stroke-dasharray="2 5"/><path class="spark" d="M79 14L115 4 97 34 93 22 108 9 89 20Z" fill="#693055"/>',
+    'Selected Accomplishments':'<path d="M8 29L30 12 58 30 77 19 109 25" opacity=".6"/><circle cx="8" cy="29" r="2"/><circle cx="30" cy="12" r="2"/><circle cx="58" cy="30" r="2"/><circle cx="109" cy="25" r="2"/><path class="spark" d="M77 8Q78 18 87 19Q78 20 77 30Q76 20 67 19Q76 18 77 8Z" fill="#ffe08a"/>',
+    'Contact':'<g transform="translate(46 27) rotate(-22)"><rect x="-7" y="-10" width="14" height="20" fill="#8d4b62"/><path d="M-32-6h20V6h-20zM12-6h20V6H12zM-32 0h64"/></g><path class="spark" d="M84 10q7 4 5 12M90 6q11 7 7 19M97 2q14 9 9 26" stroke="#ffe08a"/>'
+  };
+  document.querySelectorAll('main h1, #contact h2').forEach(title=>{
+    const name=title.textContent.trim();
+    if(!Object.hasOwn(motifs,name))return;
+    title.insertAdjacentHTML('beforeend',`<svg class="heading-detail" viewBox="0 0 120 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">${motifs[name]}</svg>`);
+    const accent=title.querySelector('.heading-detail');
+    let animation;
+    new IntersectionObserver(([entry])=>{
+      if(!entry.isIntersecting){animation?.cancel();return;}
+      if(animation || still.matches)return;
+      const spark=accent.querySelector('.spark');
+      const frames = name==='Research' ? [{transform:'translate(15px,31px)'},{transform:'translate(25px,13px)'},{transform:'translate(60px,9px)'},{transform:'translate(97px,14px)'}]
+        : name==='Experience' ? [{transform:'translate(-16px,8px)',opacity:.4},{transform:'translate(0,0)',opacity:1}]
+        : [{opacity:1},{opacity:.15},{opacity:1},{opacity:.25},{opacity:1}];
+      animation=spark.animate(frames,{duration:2100,easing:'ease-in-out'});
+    }).observe(title);
+    still.addEventListener('change',()=>animation?.cancel());
+  });
+
   const education=document.querySelector('.resume-grid:has(.degree)');
   if(education){
     const path=document.createElement('div');
     path.className='study-route';
-    path.innerHTML=`<span>JWCC Â· 2023â€“24</span>
+    path.innerHTML=`<span>JWCC · 2023–24</span>
     <svg viewBox="0 0 400 42" aria-hidden="true">
       <path d="M9 29Q170 -13 390 29" stroke="currentColor" stroke-width="1.5" fill="none" stroke-dasharray="3 7"/>
       <circle cx="9" cy="29" r="5" fill="#ffadd5"/><circle cx="390" cy="29" r="5" fill="#ffe08a"/>
       <path fill="#ffe08a" d="M12 0L4 -2 -3 -11 -6 -11 -3 -2 -10 -2 -13 -5 -14 0 -13 5 -10 2 -3 2 -6 11 -3 11 4 2Z"/>
-    </svg><span>ERAU Â· Expected May 2027</span>`;
+    </svg><span>ERAU · Expected May 2027</span>`;
     education.before(path);
     const line=path.querySelector('path'), plane=path.querySelector('path:last-child');
     let frame;
@@ -80,12 +105,12 @@
       frames.push({time,y:0});
       animation=ball.querySelector('svg').animate(frames.map(f=>({offset:f.time/time,transform:`translateY(${f.y}px) rotate(${f.time*65}deg)`})),time*1000);
     }
-    let played=false;
     ball.onclick=bounce;
+    ball.disabled=still.matches;
+    still.addEventListener('change',()=>ball.disabled=still.matches);
     still.addEventListener('change',()=>animation?.cancel());
     new IntersectionObserver(([entry])=>{
       if(!entry.isIntersecting)animation?.cancel();
-      else if(!played){played=true;bounce();}
     },{threshold:.8}).observe(ball);
   }
 })();
